@@ -1,0 +1,362 @@
+{
+  "sections": {
+    "bluapple_hero": {
+      "type": "bluapple-home-hero",
+      "blocks": {
+        "stat_fresh": {
+          "type": "stat",
+          "settings": {
+            "value": "2-3x",
+            "label": "Longer produce life"
+          }
+        },
+        "stat_packet": {
+          "type": "stat",
+          "settings": {
+            "value": "90",
+            "label": "Days per packet"
+          }
+        },
+        "stat_ship": {
+          "type": "stat",
+          "settings": {
+            "value": "Free",
+            "label": "Shipping to all 50 states"
+          }
+        }
+      },
+      "block_order": [
+        "stat_fresh",
+        "stat_packet",
+        "stat_ship"
+      ],
+      "settings": {
+        "eyebrow": "Produce saver for refrigerators and countertops",
+        "heading": "Stop losing produce to your fridge.",
+        "text": "<p>Bluapple absorbs ethylene gas, the natural ripening signal that makes fruits and vegetables spoil faster, so more of what you buy stays crisp, fresh, and ready to eat.</p>",
+        "primary_label": "Shop produce savers",
+        "primary_link": "shopify://collections/bluapple-products",
+        "secondary_label": "See how it works",
+        "secondary_link": "shopify://pages/how-it-works-1",
+        "image": "shopify://shop_images/Slider.jpg",
+        "callout": "Use it in fridge drawers, containers, or countertop produce bowls."
+      }
+    },
+    "product_router": {
+      "type": "bluapple-product-router",
+      "blocks": {
+        "classic": {
+          "type": "product_path",
+          "settings": {
+            "collection": "classics",
+            "image": "shopify://shop_images/classic-blue-apple.png",
+            "badge": "Best start",
+            "heading": "Classic Bluapple",
+            "text": "The original produce saver for reducing ethylene buildup around fruits and vegetables.",
+            "link_label": "Shop Classic"
+          }
+        },
+        "carbon": {
+          "type": "product_path",
+          "settings": {
+            "collection": "carbon",
+            "image": "shopify://shop_images/Carbon-2-pack_1.png",
+            "badge": "Odor control",
+            "heading": "Carbon Bluapple",
+            "text": "Freshness support plus activated carbon for odors in enclosed storage areas.",
+            "link_label": "Shop Carbon"
+          }
+        },
+        "veggiezips": {
+          "type": "product_path",
+          "settings": {
+            "collection": "veggiezips",
+            "image": "shopify://shop_images/VeggieZips-10-Pack-Bag_1.png",
+            "badge": "Greens",
+            "heading": "VeggieZips",
+            "text": "Premium produce bags that help balance humidity and moisture for vegetables and greens.",
+            "link_label": "Shop VeggieZips"
+          }
+        },
+        "bundles": {
+          "type": "product_path",
+          "settings": {
+            "collection": "packaged-deals",
+            "image": "shopify://shop_images/1.png",
+            "badge": "Best value",
+            "heading": "Bundles and gifts",
+            "text": "Build a complete produce-saving setup for drawers, shelves, and everyday grocery runs.",
+            "link_label": "Shop bundles"
+          }
+        }
+      },
+      "block_order": [
+        "classic",
+        "carbon",
+        "veggiezips",
+        "bundles"
+      ],
+      "settings": {
+        "eyebrow": "Shop by freshness need",
+        "heading": "Make the first purchase obvious.",
+        "text": "<p>Shoppers should understand which product solves their exact produce problem without digging through the menu.</p>"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "bg_color": "#ffffff",
+        "pre_title": "",
+        "title": "Best sellers for fresher produce",
+        "heading_size": "h2",
+        "description": "<p>Start with the products customers buy most often to reduce waste and save money on groceries.</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "bluapple-products",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "value_stack": {
+      "type": "bluapple-value-stack",
+      "blocks": {
+        "waste": {
+          "type": "benefit",
+          "settings": {
+            "icon": "1",
+            "heading": "Reduce wasted produce",
+            "text": "Absorb ethylene gas before it builds up around fruits and vegetables."
+          }
+        },
+        "money": {
+          "type": "benefit",
+          "settings": {
+            "icon": "2",
+            "heading": "Stretch every grocery run",
+            "text": "Help expensive berries, greens, apples, citrus, and more stay usable for longer."
+          }
+        },
+        "simple": {
+          "type": "benefit",
+          "settings": {
+            "icon": "3",
+            "heading": "Keep the routine simple",
+            "text": "Place Bluapple where produce is stored, replace the packet, and let it work quietly."
+          }
+        }
+      },
+      "block_order": [
+        "waste",
+        "money",
+        "simple"
+      ],
+      "settings": {
+        "eyebrow": "The everyday problem",
+        "heading": "Fresh food should not become a race against the clock.",
+        "text": "<p>Most shoppers do not need more fridge gadgets. They need a simple way to slow premature ripening, protect expensive produce, and make healthy food easier to use before it spoils.</p>",
+        "image": "shopify://shop_images/Image_13725fb8-9478-4375-b727-54ab4556dec2.png"
+      }
+    },
+    "science_steps": {
+      "type": "bluapple-science-steps",
+      "blocks": {
+        "ethylene": {
+          "type": "step",
+          "settings": {
+            "heading": "Produce releases ethylene",
+            "text": "Fruits and vegetables naturally release ethylene gas as part of the ripening process."
+          }
+        },
+        "storage": {
+          "type": "step",
+          "settings": {
+            "heading": "Gas builds up in storage",
+            "text": "Closed drawers, containers, and bowls can trap ripening signals around fresh produce."
+          }
+        },
+        "absorbs": {
+          "type": "step",
+          "settings": {
+            "heading": "Bluapple absorbs it",
+            "text": "Bluapple helps reduce ethylene buildup so produce can stay fresh longer."
+          }
+        }
+      },
+      "block_order": [
+        "ethylene",
+        "storage",
+        "absorbs"
+      ],
+      "settings": {
+        "eyebrow": "Simple science",
+        "heading": "A clear reason to believe.",
+        "text": "<p>Bluapple turns commercial produce-storage science into an easy household routine.</p>",
+        "button_label": "Learn the science",
+        "button_link": "shopify://pages/how-it-works-1"
+      }
+    },
+    "proof_band": {
+      "type": "bluapple-proof-band",
+      "blocks": {
+        "ryan": {
+          "type": "review",
+          "settings": {
+            "quote": "Has literally doubled the life of our produce and paid for itself in less than a month.",
+            "name": "Ryan A."
+          }
+        },
+        "geoff": {
+          "type": "review",
+          "settings": {
+            "quote": "We found vegetables and fruits would spoil in 5-8 days. But no more.",
+            "name": "Geoff D."
+          }
+        },
+        "verified": {
+          "type": "review",
+          "settings": {
+            "quote": "This product actually does what it claims to do.",
+            "name": "Verified customer"
+          }
+        }
+      },
+      "block_order": [
+        "ryan",
+        "geoff",
+        "verified"
+      ],
+      "settings": {
+        "eyebrow": "Customer proof",
+        "heading": "People notice when their produce lasts.",
+        "text": "<p>Specific reviews help shoppers connect Bluapple to the grocery bills and spoiled produce they already care about.</p>"
+      }
+    },
+    "refill_reminders": {
+      "type": "refil_reminder_section",
+      "settings": {
+        "para_bg": "shopify://shop_images/ws_1.png",
+        "heading": "Never wonder when to replace a packet.",
+        "sub_heading": "Sign up for refill reminders and get an email when it is time to refresh your Bluapple packet.",
+        "link": "shopify://pages/refill-reminders",
+        "btn_text": "Set a reminder"
+      }
+    },
+    "storage_tips": {
+      "type": "storage-tips-section",
+      "settings": {
+        "small_header": "Pillars of Produce Freshness",
+        "section_bg": "shopify://shop_images/2-3_1_1.png",
+        "icon_one": "shopify://shop_images/celsius_1.png",
+        "temperature": "Temperature",
+        "icon_two": "shopify://shop_images/humidity_1.png",
+        "humidity": "Humidity",
+        "icon_three": "shopify://shop_images/gas-bottle_1.png",
+        "ethylene_gas": "Ethylene gas",
+        "fruit_banner": "shopify://shop_images/2-2_1.png",
+        "pretext": "",
+        "heading": "Produce storage tips",
+        "subtext": "<p>Help shoppers get better results after purchase with practical guidance for temperature, humidity, and ethylene gas.</p>",
+        "btn_link": "shopify://pages/produce-storage-tips-1",
+        "btn_text": "Read storage tips"
+      }
+    },
+    "brand_story": {
+      "type": "itg-image-content",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "About Bluapple",
+            "text_style": "subtitle",
+            "text_size": "small"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Experts in keeping produce fresh",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "The Bluapple Company helps households get more out of fresh fruits and vegetables. With rising food costs, throwing out produce is not an option and saving money matters."
+          }
+        },
+        "fresh": {
+          "type": "icon_text",
+          "settings": {
+            "img": "shopify://shop_images/fresh_1.png",
+            "icon_sub_text": "Keep Produce Fresher Longer",
+            "icon_text": "Bluapple Produce Saver can extend the life of produce up to 2-3 times longer."
+          }
+        },
+        "money": {
+          "type": "icon_text",
+          "settings": {
+            "img": "shopify://shop_images/money_1.png",
+            "icon_sub_text": "Easy to Use & Saves Money",
+            "icon_text": "Place a packet into each Bluapple Produce Saver and place it where produce is stored."
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Learn More",
+            "button_link": "/pages/about-us",
+            "button_text_one": "Shop Now",
+            "button_link_one": "shopify://collections/bluapple-products"
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text",
+        "fresh",
+        "money",
+        "button"
+      ],
+      "settings": {
+        "bg_color": "#fbfbfb",
+        "image": "shopify://shop_images/Image_13725fb8-9478-4375-b727-54ab4556dec2.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "bluapple_hero",
+    "product_router",
+    "best_sellers",
+    "value_stack",
+    "science_steps",
+    "proof_band",
+    "refill_reminders",
+    "storage_tips",
+    "brand_story"
+  ]
+}

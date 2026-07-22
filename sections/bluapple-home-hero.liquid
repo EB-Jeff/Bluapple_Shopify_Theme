@@ -1,0 +1,164 @@
+<section class="bluapple-section bluapple-home-hero">
+  <div class="bluapple-page-width bluapple-home-hero__inner">
+    <div class="bluapple-home-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="bluapple-home-hero__heading">{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <div class="bluapple-home-hero__text">{{ section.settings.text }}</div>
+      {% endif %}
+
+      <div class="bluapple-button-row">
+        {% if section.settings.primary_label != blank %}
+          <a class="bluapple-button" {% if section.settings.primary_link == blank %}role="link" aria-disabled="true"{% else %}href="{{ section.settings.primary_link }}"{% endif %}>
+            {{ section.settings.primary_label | escape }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a class="bluapple-button bluapple-button--secondary" {% if section.settings.secondary_link == blank %}role="link" aria-disabled="true"{% else %}href="{{ section.settings.secondary_link }}"{% endif %}>
+            {{ section.settings.secondary_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="bluapple-home-hero__proof">
+        {% for block in section.blocks %}
+          {% if block.type == 'stat' %}
+            <div class="bluapple-home-hero__stat" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.value | escape }}</strong>
+              <span>{{ block.settings.label | escape }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bluapple-home-hero__media">
+      {% if section.settings.image != blank %}
+        <img
+          class="bluapple-home-hero__image"
+          srcset="
+            {%- if section.settings.image.width >= 720 -%}{{ section.settings.image | image_url: width: 720 }} 720w,{%- endif -%}
+            {%- if section.settings.image.width >= 980 -%}{{ section.settings.image | image_url: width: 980 }} 980w,{%- endif -%}
+            {%- if section.settings.image.width >= 1400 -%}{{ section.settings.image | image_url: width: 1400 }} 1400w,{%- endif -%}
+            {%- if section.settings.image.width >= 1800 -%}{{ section.settings.image | image_url: width: 1800 }} 1800w,{%- endif -%}
+            {%- if section.settings.image.width >= 2200 -%}{{ section.settings.image | image_url: width: 2200 }} 2200w,{%- endif -%}
+            {{ section.settings.image | image_url }} {{ section.settings.image.width }}w"
+          src="{{ section.settings.image | image_url: width: 1400 }}"
+          sizes="(min-width: 1240px) 640px, (min-width: 990px) 52vw, 100vw"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          alt="{{ section.settings.image.alt | escape }}"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg bluapple-home-hero__image' }}
+      {% endif %}
+
+      {% if section.settings.callout != blank %}
+        <div class="bluapple-home-hero__callout">
+          <span class="bluapple-home-hero__callout-icon" aria-hidden="true">&#10003;</span>
+          <p>{{ section.settings.callout | escape }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bluapple conversion hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Produce saver for refrigerators and countertops"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stop losing produce to your fridge."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Bluapple absorbs ethylene gas, the natural ripening signal that makes fruits and vegetables spoil faster, so more of what you buy stays crisp, fresh, and ready to eat.</p>"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop produce savers"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "See how it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "callout",
+      "label": "Image callout",
+      "default": "Each packet works for up to 90 days in enclosed produce storage."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Proof stat",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "2-3x"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Longer produce life"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bluapple conversion hero",
+      "blocks": [
+        { "type": "stat" },
+        { "type": "stat", "settings": { "value": "90", "label": "Days per packet" } },
+        { "type": "stat", "settings": { "value": "Free", "label": "Shipping to all 50 states" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+<div class="customer_bg" style="background-image:url('{{section.settings.section_bg | img_url : 'master'}}'),url('{{section.settings.section_bg_one | img_url : 'master'}}')">
+  <div class="page-width">
+    <div class="customer_review">
+      <h2 class="title">{{section.settings.heading | capitalize }} </h2>
+      {% if section.settings.review_top_img != blank %}
+        <img class="review_top_img" src="{{ section.settings.review_top_img | img_url : 'master' }} "alt="Top Review Image" width="" height="" loading="lazy">
+      {% endif %}
+      <div class="customer_review_slider">
+      
+      {% for block in section.blocks %}
+        {% if block.type == 'review' %}
+          <div class="review_contents">
+          {% comment %}  {% render 'quote_icon'%}{% endcomment %}
+          <div class="rating">
+            {% if block.settings.itg-rating == 1 %}
+              <span>&#9733;</span>
+            {% elsif block.settings.itg-rating == 2 %}
+              <span>&#9733;</span><span>&#9733;</span>
+            {% elsif block.settings.itg-rating == 3 %}
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            {% elsif block.settings.itg-rating == 4 %}
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+             {% else %}
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+          {% endif %}
+          </div>
+          <p> {{block.settings.review_content   }} </p>
+          <div class="review_botttom">
+            {% if block.settings.customer_img != blank %}
+              <img src="{{ block.settings.customer_img | img_url : '60x' }}" alt="{{ block.settings.customer_name | escape }}" width="" height="" loading="lazy">
+            {% endif %}
+            <span>{{block.settings.customer_name | capitalize  }} </span>
+          </div>
+        
+        </div>
+        {% endif %}
+      {% endfor %}
+      
+      
+      </div>
+      {% if section.settings.review_bottom_img != blank %}
+        <img class="review_bottom" src="{{ section.settings.review_bottom_img | img_url : 'master' }} " alt="Bottom Review Image" width="" height="" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Customer Review",
+    "settings": [
+				{
+				  "type": "image_picker",
+                "id": "section_bg",
+                "label": "Section Background One"
+                },
+				{
+				  "type": "image_picker",
+                "id": "section_bg_one",
+                "label": "Section Background Two"
+                },
+				{
+				  "type": "text",
+                "id": "heading",
+                "label": "Section Heading"
+                },
+				{
+				  "type": "image_picker",
+                "id": "review_top_img",
+                "label": "Review Top image"
+                },
+				{
+				  "type": "image_picker",
+                "id": "review_bottom_img",
+                "label": "Review Bottom image"
+                }
+ ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "review",
+      "settings": [
+       
+		{
+          "type":"range",
+          "id":"itg-rating",
+          "label":"Rating",
+          "min": 1,
+          "max": 5,
+          "default": 5
+        },
+		 {
+          "type": "text",
+          "id": "review_content",
+          "label": "Text"
+        },
+		{
+          "type": "image_picker",
+          "id": "customer_img",
+          "label": "Author Image"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Author",
+          "default": "Author’s name"
+        }
+    ]
+    }
+    ],
+
+  "presets": [
+    {
+      "name": "Customer Review",
+      "category": "Image"
+}
+]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

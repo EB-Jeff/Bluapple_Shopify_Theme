@@ -1,0 +1,55 @@
+<div class="page-width">
+  <div class="cstm_class_btn">
+    <ul>
+      {% for block in section.blocks %}
+        {% if block.settings.btn_link != blank and block.settings.btn_text != blank %}
+          <li><a class="button button--primary" href="{{ block.settings.btn_link }}"{% if block.settings.new_tab == true %} target="_blank" rel="noopener noreferrer" aria-label="Opens in a new tab"{% endif %}>{{ block.settings.btn_text }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Printable Version",
+    "class":"printable_version",
+    "settings": [],
+    "blocks": [
+          {
+            "type": "text",
+            "name":"Printable Version",
+            "settings": [
+              {
+                "id":"btn_text",
+                "type":"text",
+                "label":"Enter Label"
+              },
+              {
+                "id":"btn_link",
+                "type":"url",
+                "label":"Enter Url"
+              },
+              {
+                "id":"new_tab",
+                "type":"checkbox",
+                "label":"Option for open in new tab",
+                "default":true
+              }
+            ]
+          }
+    ],
+    "presets": [
+      {
+        "name": "Printable Version"
+        
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

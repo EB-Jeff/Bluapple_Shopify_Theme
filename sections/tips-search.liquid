@@ -1,0 +1,77 @@
+<div class="tips-search page-width">
+  <h2> {{section.settings.heading}}</h2>
+  <div class="field ">
+    <input class="field__input" id="tips_input" type="text" placeholder="Search..">
+    <label for="tips_input" class="field__label">Search.. </label> 
+  </div>
+</div>
+
+<script>
+  $("#tips_input").on("keyup", function() {
+
+    var filter = $(this).val().toLowerCase();
+    count = 0;
+    $('.produce-tips-container .main_products_pop').each(function() {
+
+      if ($(this).data('title').search(new RegExp(filter, "i")) < 0) {
+        $(this).hide();  
+      } else {
+        $(this).show(); 
+        count++;
+      }
+    });
+
+    //alert(count);
+    if (count == 0 ){
+      $('.search_error').show();
+    } else{
+      $('.search_error').hide();
+    }
+    
+    
+    
+//      var value = $(this).val().toLowerCase();
+//     var Array  = value.split(" ");
+//     var count = 0;
+    
+//     $.each(Array , function(index,value) { 
+      
+//       $(".produce-tips-container .storage").filter(function() {
+//         $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+       
+      
+      
+//       });
+       
+//     });
+
+    
+  });
+</script>
+
+{% schema %}
+{
+"name": "Tips Search",
+"settings": [
+			{
+			"type" : "text",
+			"id" : "heading",
+			"label" : "Heading",
+			"default" : "Produce Search"
+			}
+],
+
+"presets": [
+{
+"name": " Tips Search"
+
+}
+]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,112 @@
+<div class="how-it-works-section">
+  <div class="page-width">
+    <h1 class="main-page-title page-title h0">
+      {{page.title}}
+    </h1>
+    <p class="content"> {{section.settings.section_content}} </p>
+    <div class="collection_table">
+      {% for block in section.blocks %}
+      {% if block.type == 'collection' %}
+      <div class="collection_data_main">
+        <div class="collection_data">
+          <a href="{{ block.settings.coll_link }}">
+            {% if block.settings.coll_img !=blank %}
+            <img src="{{ block.settings.coll_img | img_url : 'master' }}" alt="{{ block.settings.coll_img.alt | escape }}" width="" height="" loading="lazy">
+            {% endif %}
+            <h3>   {{block.settings.coll_name  }}  </h3>
+          </a>
+          <p> {{block.settings.coll_descrption }} </p>
+        </div>
+
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="bottom_content">
+      <h2> {{ section.settings.bottom_title}} </h2> 
+      <div class="collection_table">
+        {% for block in section.blocks %}
+        {% if block.type == 'Btn' %}
+        <div class="collection_data_main">
+          <div class="last_btn">
+            <a class="button button--primary" href="{{ block.settings.page_link }}"> {{ block.settings.page_name }}
+              <span class="visually-hidden"> - link to {{ block.settings.page_name }} page</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "How It Works Section",
+    "settings": [
+				{
+				"type" : "text",
+				"id" : "section_content",
+				"label" : "Content"
+				},
+				{
+				"type" : "text",
+				"id" : "bottom_title",
+				"label" : "Bottom Heading"
+				}
+				 ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "limit": 4,
+      "settings": [
+            {
+            "type": "url",
+            "id": "coll_link",
+            "label": "Collection Link"
+            },
+			 {
+            "type": "image_picker",
+            "id": "coll_img",
+            "label": "Collection Image"
+            },
+            {
+            "type": "text",
+            "id": "coll_name",
+            "label": "Collection Name"
+            },
+			{
+            "type": "html",
+            "id": "coll_descrption",
+            "label": "Collection Description"
+            }
+            ]
+            },
+            {
+            "type": "Btn",
+            "name": "Btn",
+            "settings": [
+            {
+            "type": "url",
+            "id": "page_link",
+            "label": "Page Link"
+            },
+            {
+            "type": "text",
+            "id": "page_name",
+            "label": "Page Name"
+            }
+            ]
+            }
+            ]
+            }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,83 @@
+<section class="bluapple-section bluapple-proof-band">
+  <div class="bluapple-page-width">
+    <div class="bluapple-section-header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div>{{ section.settings.text }}</div>
+      {% endif %}
+    </div>
+
+    <div class="bluapple-proof-band__grid">
+      {% for block in section.blocks %}
+        <figure class="bluapple-review-card" {{ block.shopify_attributes }}>
+          <div class="bluapple-review-card__stars" aria-label="5 star review">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>{{ block.settings.quote | escape }}</p>
+          <cite>{{ block.settings.name | escape }}</cite>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bluapple proof band",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Customer proof"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "People notice when their produce lasts."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Lead with specific results shoppers can understand: less food waste, fewer emergency grocery runs, and more time to use what they bought.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Has literally doubled the life of our produce and paid for itself in less than a month."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Ryan A."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bluapple proof band",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review", "settings": { "quote": "We found vegetables and fruits would spoil in 5-8 days. But no more.", "name": "Geoff D." } },
+        { "type": "review", "settings": { "quote": "This product actually does what it claims to do.", "name": "Verified customer" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

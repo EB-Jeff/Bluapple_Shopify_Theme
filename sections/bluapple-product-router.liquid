@@ -1,0 +1,147 @@
+<section class="bluapple-section bluapple-product-router">
+  <div class="bluapple-page-width">
+    <div class="bluapple-section-header bluapple-section-header--center">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div>{{ section.settings.text }}</div>
+      {% endif %}
+    </div>
+
+    <div class="bluapple-product-router__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_collection = block.settings.collection
+          assign card_link = block.settings.link
+          if card_link == blank and card_collection != blank
+            assign card_link = card_collection.url
+          endif
+          assign card_image = block.settings.image
+          if card_image == blank and card_collection.featured_image != blank
+            assign card_image = card_collection.featured_image
+          endif
+        %}
+        <a class="bluapple-product-card" {% if card_link == blank %}role="link" aria-disabled="true"{% else %}href="{{ card_link }}"{% endif %} {{ block.shopify_attributes }}>
+          <div class="bluapple-product-card__image">
+            {% if card_image != blank %}
+              <img
+                srcset="
+                  {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                  {%- if card_image.width >= 560 -%}{{ card_image | image_url: width: 560 }} 560w,{%- endif -%}
+                  {%- if card_image.width >= 760 -%}{{ card_image | image_url: width: 760 }} 760w,{%- endif -%}
+                  {%- if card_image.width >= 960 -%}{{ card_image | image_url: width: 960 }} 960w,{%- endif -%}
+                  {{ card_image | image_url }} {{ card_image.width }}w"
+                src="{{ card_image | image_url: width: 760 }}"
+                sizes="(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw"
+                width="{{ card_image.width }}"
+                height="{{ card_image.height }}"
+                loading="lazy"
+                alt="{{ card_image.alt | escape }}"
+              >
+            {% else %}
+              {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+          <div class="bluapple-product-card__body">
+            {% if block.settings.badge != blank %}
+              <span class="bluapple-product-card__badge">{{ block.settings.badge | escape }}</span>
+            {% endif %}
+            <h3>{{ block.settings.heading | default: card_collection.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+            <span class="bluapple-product-card__link">{{ block.settings.link_label | escape }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bluapple product router",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by freshness need"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick the right produce-saving system."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Make the path to purchase obvious for first-time shoppers, refill buyers, and people looking for complete produce storage.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_path",
+      "name": "Product path",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Override link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Override image"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "Best for"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Fridge drawers"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "The original Bluapple system for slowing ethylene buildup around produce."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bluapple product router",
+      "blocks": [
+        { "type": "product_path" },
+        { "type": "product_path", "settings": { "badge": "Refill", "heading": "Already own Bluapple?", "text": "Replace the packet and keep the produce-saving routine going.", "link_label": "Shop refills" } },
+        { "type": "product_path", "settings": { "badge": "Humidity", "heading": "Greens and vegetables", "text": "Use VeggieZips to balance moisture and airflow for delicate produce.", "link_label": "Shop VeggieZips" } },
+        { "type": "product_path", "settings": { "badge": "Bundle", "heading": "Whole-fridge reset", "text": "Build a produce storage setup for drawers, shelves, and countertops.", "link_label": "Shop bundles" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

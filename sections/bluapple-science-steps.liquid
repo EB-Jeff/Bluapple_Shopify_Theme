@@ -1,0 +1,101 @@
+<section class="bluapple-section bluapple-science-steps">
+  <div class="bluapple-page-width">
+    <div class="bluapple-section-header bluapple-section-header--center">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div>{{ section.settings.text }}</div>
+      {% endif %}
+      <div class="bluapple-button-row">
+        {% if section.settings.button_label != blank %}
+          <a class="bluapple-button bluapple-button--secondary" {% if section.settings.button_link == blank %}role="link" aria-disabled="true"{% else %}href="{{ section.settings.button_link }}"{% endif %}>
+            {{ section.settings.button_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="bluapple-science-steps__grid">
+      {% for block in section.blocks %}
+        <article class="bluapple-step" {{ block.shopify_attributes }}>
+          <div class="bluapple-step__number">{{ forloop.index }}</div>
+          <h3>{{ block.settings.heading | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bluapple science steps",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Simple science"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why produce spoils, and how Bluapple helps."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Ethylene gas is a natural ripening signal. Bluapple is built around a practical household version of the same produce-storage science used commercially.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Learn the science"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Produce releases ethylene"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Fruits and vegetables naturally release ethylene as they ripen."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bluapple science steps",
+      "blocks": [
+        { "type": "step", "settings": { "heading": "Produce releases ethylene", "text": "Fruits and vegetables naturally release ethylene as they ripen." } },
+        { "type": "step", "settings": { "heading": "Gas builds up in storage", "text": "Closed drawers, containers, and countertop bowls can trap ripening signals around produce." } },
+        { "type": "step", "settings": { "heading": "Bluapple absorbs it", "text": "Bluapple helps reduce ethylene buildup so produce can stay fresh longer." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

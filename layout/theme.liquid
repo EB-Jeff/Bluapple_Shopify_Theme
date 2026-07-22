@@ -1,0 +1,1084 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+        <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5H6BH7B');</script>
+    <!-- End Google Tag Manager -->
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="8hWdLnkGIfPR69q/+62gBw" async></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    <link rel="preload" href="{{ 'jquery-ui.css' | asset_url }}" as="style">
+    <link rel="preload" href="{{ 'jquery.min.js' | asset_url }}" as="script">
+    <link rel="preload" href="{{ 'slick.min.js' | asset_url }}" as="script">
+    <link rel="preload" href="{{ 'jquery-ui.min.js' | asset_url }}" as="script">
+    <link rel="preload" href="{{ 'global.js' | asset_url }}" as="script">
+  
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {{ content_for_header }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://thebluapple.com/#organization",
+  "name": "Bluapple",
+  "alternateName": "The Bluapple Company",
+  "url": "https://thebluapple.com",
+  "logo": "https://thebluapple.com/cdn/shop/files/Logo_3.png",
+  "description": "Bluapple is an ethylene gas absorber that helps keep fruits and vegetables fresh longer in the refrigerator. Bluapple absorbs ethylene gas in enclosed produce storage, helping reduce the buildup that speeds ripening and causes premature spoilage.",
+  "email": "answers@thebluapple.com",
+  "telephone": "+18012950865",
+  "foundingDate": "2009",
+  "sameAs": [
+    "https://www.amazon.com/stores/TheBluappleCompany/page/2423A47B-D17A-409C-B2DC-B3FDAF6F418D",
+    "https://www.facebook.com/TheBluapple",
+    "https://www.instagram.com/thebluapple",
+    "https://twitter.com/thebluapple",
+    "https://www.youtube.com/channel/UChW25TBDvYkzoqkOkN3OTxw",
+    "https://www.pinterest.com/thebluapple"
+  ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "7341",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+}
+</script>
+    {%- liquid
+      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+    %}
+
+    {% style %}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+      {{ body_font_italic | font_face: font_display: 'swap' }}
+      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+
+      :root {
+        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        --font-body-style: {{ settings.type_body_font.style }};
+        --font-body-weight: {{ settings.type_body_font.weight }};
+        --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }};
+
+        --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --font-heading-style: {{ settings.type_header_font.style }};
+        --font-heading-weight: {{ settings.type_header_font.weight }};
+
+        --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+        --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
+
+        --color-base-text: {{ settings.colors_text.red }}, {{ settings.colors_text.green }}, {{ settings.colors_text.blue }};
+        --color-shadow: {{ settings.colors_text.red }}, {{ settings.colors_text.green }}, {{ settings.colors_text.blue }};
+        --color-base-background-1: {{ settings.colors_background_1.red }}, {{ settings.colors_background_1.green }}, {{ settings.colors_background_1.blue }};
+        --color-base-background-2: {{ settings.colors_background_2.red }}, {{ settings.colors_background_2.green }}, {{ settings.colors_background_2.blue }};
+        --color-base-solid-button-labels: {{ settings.colors_solid_button_labels.red }}, {{ settings.colors_solid_button_labels.green }}, {{ settings.colors_solid_button_labels.blue }};
+        --color-base-outline-button-labels: {{ settings.colors_outline_button_labels.red }}, {{ settings.colors_outline_button_labels.green }}, {{ settings.colors_outline_button_labels.blue }};
+        --color-base-accent-1: {{ settings.colors_accent_1.red }}, {{ settings.colors_accent_1.green }}, {{ settings.colors_accent_1.blue }};
+        --color-base-accent-2: {{ settings.colors_accent_2.red }}, {{ settings.colors_accent_2.green }}, {{ settings.colors_accent_2.blue }};
+        --payment-terms-background-color: {{ settings.colors_background_1 }};
+
+        --gradient-base-background-1: {% if settings.gradient_background_1 != blank %}{{ settings.gradient_background_1 }}{% else %}{{ settings.colors_background_1 }}{% endif %};
+        --gradient-base-background-2: {% if settings.gradient_background_2 != blank %}{{ settings.gradient_background_2 }}{% else %}{{ settings.colors_background_2 }}{% endif %};
+        --gradient-base-accent-1: {% if settings.gradient_accent_1 != blank %}{{ settings.gradient_accent_1 }}{% else %}{{ settings.colors_accent_1 }}{% endif %};
+        --gradient-base-accent-2: {% if settings.gradient_accent_2 != blank %}{{ settings.gradient_accent_2 }}{% else %}{{ settings.colors_accent_2 }}{% endif %};
+
+        --media-padding: {{ settings.media_padding }}px;
+        --media-border-opacity: {{ settings.media_border_opacity | divided_by: 100.0 }};
+        --media-border-width: {{ settings.media_border_thickness }}px;
+        --media-radius: {{ settings.media_radius }}px;
+        --media-shadow-opacity: {{ settings.media_shadow_opacity | divided_by: 100.0 }};
+        --media-shadow-horizontal-offset: {{ settings.media_shadow_horizontal_offset }}px;
+        --media-shadow-vertical-offset: {{ settings.media_shadow_vertical_offset }}px;
+        --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
+
+        --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
+
+        --card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
+        --card-corner-radius: {{ settings.card_corner_radius | divided_by: 10.0 }}rem;
+        --card-text-alignment: {{ settings.card_text_alignment }};
+        --card-border-width: {{ settings.card_border_thickness | divided_by: 10.0 }}rem;
+        --card-border-opacity: {{ settings.card_border_opacity | divided_by: 100.0 }};
+        --card-shadow-opacity: {{ settings.card_shadow_opacity | divided_by: 100.0 }};
+        --card-shadow-horizontal-offset: {{ settings.card_shadow_horizontal_offset | divided_by: 10.0 }}rem;
+        --card-shadow-vertical-offset: {{ settings.card_shadow_vertical_offset | divided_by: 10.0 }}rem;
+        --card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}rem;
+
+        --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
+
+        --popup-border-width: {{ settings.popup_border_thickness }}px;
+        --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};
+        --popup-corner-radius: {{ settings.popup_corner_radius }}px;
+        --popup-shadow-opacity: {{ settings.popup_shadow_opacity | divided_by: 100.0 }};
+        --popup-shadow-horizontal-offset: {{ settings.popup_shadow_horizontal_offset }}px;
+        --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}px;
+        --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}px;
+
+        --drawer-border-width: {{ settings.drawer_border_thickness }}px;
+        --drawer-border-opacity: {{ settings.drawer_border_opacity | divided_by: 100.0 }};
+        --drawer-shadow-opacity: {{ settings.drawer_shadow_opacity | divided_by: 100.0 }};
+        --drawer-shadow-horizontal-offset: {{ settings.drawer_shadow_horizontal_offset }}px;
+        --drawer-shadow-vertical-offset: {{ settings.drawer_shadow_vertical_offset }}px;
+        --drawer-shadow-blur-radius: {{ settings.drawer_shadow_blur }}px;
+
+        --spacing-sections-desktop: {{ settings.spacing_sections }}px;
+        --spacing-sections-mobile: {% if settings.spacing_sections < 24 %}{{ settings.spacing_sections }}{% else %}{{ settings.spacing_sections | times: 0.7 | round | at_least: 20 }}{% endif %}px;
+
+        --grid-desktop-vertical-spacing: {{ settings.spacing_grid_vertical }}px;
+        --grid-desktop-horizontal-spacing: {{ settings.spacing_grid_horizontal }}px;
+        --grid-mobile-vertical-spacing: {{ settings.spacing_grid_vertical | divided_by: 2 }}px;
+        --grid-mobile-horizontal-spacing: {{ settings.spacing_grid_horizontal | divided_by: 2 }}px;
+
+        --text-boxes-border-opacity: {{ settings.text_boxes_border_opacity | divided_by: 100.0 }};
+        --text-boxes-border-width: {{ settings.text_boxes_border_thickness }}px;
+        --text-boxes-radius: {{ settings.text_boxes_radius }}px;
+        --text-boxes-shadow-opacity: {{ settings.text_boxes_shadow_opacity | divided_by: 100.0 }};
+        --text-boxes-shadow-horizontal-offset: {{ settings.text_boxes_shadow_horizontal_offset }}px;
+        --text-boxes-shadow-vertical-offset: {{ settings.text_boxes_shadow_vertical_offset }}px;
+        --text-boxes-shadow-blur-radius: {{ settings.text_boxes_shadow_blur }}px;
+
+        --buttons-radius: {{ settings.buttons_radius }}px;
+        --buttons-radius-outset: {% if settings.buttons_radius > 0 %}{{ settings.buttons_radius | plus: settings.buttons_border_thickness }}{% else %}0{% endif %}px;
+        --buttons-border-width: {% if settings.buttons_border_opacity > 0 %}{{ settings.buttons_border_thickness }}{% else %}0{% endif %}px;
+        --buttons-border-opacity: {{ settings.buttons_border_opacity | divided_by: 100.0 }};
+        --buttons-shadow-opacity: {{ settings.buttons_shadow_opacity | divided_by: 100.0 }};
+        --buttons-shadow-horizontal-offset: {{ settings.buttons_shadow_horizontal_offset }}px;
+        --buttons-shadow-vertical-offset: {{ settings.buttons_shadow_vertical_offset }}px;
+        --buttons-shadow-blur-radius: {{ settings.buttons_shadow_blur }}px;
+        --buttons-border-offset: {% if settings.buttons_radius > 0 or settings.buttons_shadow_opacity > 0 %}0.3{% else %}0{% endif %}px;
+
+        --inputs-radius: {{ settings.inputs_radius }}px;
+        --inputs-border-width: {{ settings.inputs_border_thickness }}px;
+        --inputs-border-opacity: {{ settings.inputs_border_opacity | divided_by: 100.0 }};
+        --inputs-shadow-opacity: {{ settings.inputs_shadow_opacity | divided_by: 100.0 }};
+        --inputs-shadow-horizontal-offset: {{ settings.inputs_shadow_horizontal_offset }}px;
+        --inputs-margin-offset: {% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_opacity > 0 %}{{ settings.inputs_shadow_vertical_offset | abs }}{% else %}0{% endif %}px;
+        --inputs-shadow-vertical-offset: {{ settings.inputs_shadow_vertical_offset }}px;
+        --inputs-shadow-blur-radius: {{ settings.inputs_shadow_blur }}px;
+        --inputs-radius-outset: {% if settings.inputs_radius > 0 %}{{ settings.inputs_radius | plus: settings.inputs_border_thickness }}{% else %}0{% endif %}px;
+
+        --variant-pills-radius: {{ settings.variant_pills_radius }}px;
+        --variant-pills-border-width: {{ settings.variant_pills_border_thickness }}px;
+        --variant-pills-border-opacity: {{ settings.variant_pills_border_opacity | divided_by: 100.0 }};
+        --variant-pills-shadow-opacity: {{ settings.variant_pills_shadow_opacity | divided_by: 100.0 }};
+        --variant-pills-shadow-horizontal-offset: {{ settings.variant_pills_shadow_horizontal_offset }}px;
+        --variant-pills-shadow-vertical-offset: {{ settings.variant_pills_shadow_vertical_offset }}px;
+        --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+
+      html {
+        box-sizing: border-box;
+        font-size: calc(var(--font-body-scale) * 62.5%);
+        height: 100%;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-columns: 100%;
+        min-height: 100%;
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0.06rem;
+        line-height: calc(1 + 0.8 / var(--font-body-scale));
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        font-weight: var(--font-body-weight);
+      }
+
+      @media screen and (min-width: 750px) {
+        body {
+          font-size: 1.6rem;
+        }
+      }
+    {% endstyle %}
+
+    <link rel="stylesheet" href="{{ 'custom-ck.css' | asset_url }}" >
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'bluapple-refresh.css' | asset_url | stylesheet_tag }}
+
+    {%- unless settings.type_body_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- if settings.predictive_search_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-predictive-search.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    if (Shopify.designMode) {
+      document.documentElement.classList.add('shopify-design-mode');
+    }
+    </script>
+    
+  
+    {% # theme-check-disable ParserBlockingScript %}
+    <script src="{{ 'jquery.min.js' | asset_url }}"></script>
+    <script src="{{ 'slick.min.js' | asset_url }}"></script>
+    {% # theme-check-enable ParserBlockingScript %}
+    <link href="{{ 'slick.css' | asset_url }}" rel="stylesheet"/>
+    <link href="//cdn.jsdelivr.net/jquery.slick/1.6.0/slick-theme.css" rel="stylesheet"/>
+    
+  {% render 'variants-in-catalog-init' %}
+  {{ 'jquery-ui.css' | asset_url | stylesheet_tag }}
+  {% if template == 'index' %}
+  {% # theme-check-disable ParserBlockingScript %}
+  <script src="{{ 'jarallax.js' | asset_url }}"></script>
+  {% # theme-check-enable ParserBlockingScript %}
+  {% endif %}
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11154947610"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-11154947610');
+</script>  
+
+    {% unless request.design_mode %}    
+  
+{% if page.handle contains 'mybluapple-refill-reminders-new' %}
+    <script>
+      $(document).ready(function(){
+              var detabase_url = "https://app.myblueapple.com";
+              var data_check_reminder = $(document).find('.form_submission_reminder').attr('data-email');
+              if (data_check_reminder != '') {
+                    var customer_deta_url = detabase_url+'/api/customer-refilreminder'+'?customer_email='+data_check_reminder;
+                      fetch(customer_deta_url).then(response => {
+                          if (!response.ok) {
+                              throw new Error('Network response was not ok');
+                          }
+                          return response.text(); 
+                      }).then(data => {
+                         var data_checker = JSON.parse(data);
+                        console.log(data_checker);
+                        if (data_checker.length > 0) {
+                            window.location.href = '/pages/manage-refill-reminders';
+                            } else {}
+                      }).catch(error => {
+                          console.error('Error:', error);
+                      });
+                  
+              }
+          });
+        </script>
+    {% endif %}
+
+  {% if page.handle contains 'manage-refill-reminders' %}
+     {% if customer %}
+     {% else %}
+        <script>
+        window.location.href = '/account/login?by-reminders';
+     </script>
+  {% endif %}
+    {% endif %}
+
+   {% if customer %}
+      <script>
+         $(document).ready(function() {
+           var data_reminder = localStorage.getItem('manager_reminder');
+           if (data_reminder == 'true') {
+             localStorage.removeItem('manager_reminder');
+              window.location.href = '/pages/manage-refill-reminders';
+           }
+        });
+     </script>
+     {% else %}
+     <script>
+         $(document).ready(function() {
+           if (window.location.href.indexOf('by-reminders') > -1) {
+             localStorage.setItem('manager_reminder', 'true');
+           } else{
+           //  localStorage.removeItem('manager_reminder');
+          }
+        });
+     </script>
+   {% endif %}
+{% endunless %}
+    
+{% # theme-check-disable ParserBlockingScript %}
+<script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+{% # theme-check-enable ParserBlockingScript %}
+
+  {% if request.path == '/pages/faq' %}                                                                                                                                                               
+<script type="application/ld+json">                                                                                                                                                                 
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://thebluapple.com/pages/faq#webpage",
+        "url": "https://thebluapple.com/pages/faq",
+        "name": "Bluapple FAQ — Product Questions Answered",
+        "description": "Answers to common questions about how Bluapple ethylene absorbers work, how to use and replace packets, and how to get the most out of produce storage.",
+        "publisher": { "@id": "https://thebluapple.com/#organization" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "h2", "h3", "p"]
+        }
+      },
+      {
+        "@type": "Audience",
+        "@id": "https://thebluapple.com/#audience-bluapple-owner",
+        "audienceType": "People who own Bluapple produce savers or are seriously evaluating them — looking for usage guidance, packet replacement timing, and understanding how ethylene absorption works in a home refrigerator."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://thebluapple.com/pages/faq#faq",
+        "url": "https://thebluapple.com/pages/faq",
+        "name": "Bluapple Product FAQ",
+        "about": { "@id": "https://thebluapple.com/#organization" },
+        "audience": { "@id": "https://thebluapple.com/#audience-bluapple-owner" },
+        "isPartOf": { "@id": "https://thebluapple.com/pages/faq#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Bluapple work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bluapple absorbs ethylene gas using a replaceable packet containing sodium permanganate applied to zeolite. Ethylene is a naturally occurring plant hormone released by ripening fruits and vegetables that builds up in enclosed spaces like a crisper drawer and accelerates ripening in nearby produce. Bluapple's packet oxidizes ethylene into harmless manganese oxide and carbon dioxide, slowing the ripening process and helping produce last longer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between the Classic Bluapple and the Carbon Bluapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both Classic and Carbon packets contain 9 grams of active ingredient and absorb ethylene gas for up to three months. Carbon packets include an extra 4 grams of activated carbon for odor absorption. If fridge odors are a concern, the Carbon version is the better choice. If not, the Classic works just fine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I open the Bluapple to replace the packet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Place the center seam on a sturdy surface with Bluapple laying on its side, then press down firmly — it will pop open. Remove the old packet, place a new unopened packet inside, and snap it back together. Do not open the packets before use; the packet material is permeable to ethylene gas and works without opening."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know when the Bluapple packet needs to be replaced?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each packet is designed to last about 3 months under typical household use. To check, snip a corner of the packet and examine the granules: fresh granules are purplish, and granules that have absorbed their capacity turn completely brown. If fully brown, replace the packet. If still purple or mixed, continue using them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will Bluapple work outside the refrigerator in a fruit bowl?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bluapple will absorb ethylene gas in any environment, including a fruit bowl. It works best in enclosed spaces where it can absorb ethylene from the surrounding air. In open areas it is less effective, but it will still help slow ripening in a fruit bowl."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the three key elements of successful produce storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The three essential elements are temperature (keep produce at 38–48°F), humidity (match levels to what you're storing — high for leafy greens, lower for fruits), and ethylene gas control (use Bluapple to absorb ethylene buildup and slow ripening). Neglecting any one of these factors can undermine the others."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+{% endif %}   
+{% if request.path == '/pages/how-to-keep-produce-fresh-longer' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#webpage",
+      "url": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer",
+      "name": "How to Keep Produce Fresh Longer",
+      "description": "Practical strategies for keeping fruits and vegetables fresh longer — managing temperature, humidity, and ethylene gas buildup in your refrigerator.",
+      "publisher": { "@id": "https://thebluapple.com/#organization" },
+      "about": { "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#article" },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "h2", "p"]
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#article",
+      "headline": "How to Keep Produce Fresh Longer",
+      "description": "Practical strategies for keeping fruits and vegetables fresh longer — managing temperature, humidity, and ethylene gas buildup in your refrigerator.",
+      "url": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer",
+      "publisher": { "@id": "https://thebluapple.com/#organization" },
+      "author": { "@id": "https://thebluapple.com/#organization" },
+      "mainEntityOfPage": { "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#webpage" }
+    },
+    {
+      "@type": "Audience",
+      "@id": "https://thebluapple.com/#audience-produce-freshness-seeker",
+      "audienceType": "People who want to reduce produce waste and extend the shelf life of fresh fruits and vegetables — motivated by saving money on groceries and reducing food waste, actively seeking practical storage strategies."
+    },
+    {
+      "@type": "Product",
+      "@id": "https://thebluapple.com/products/bluapple-2-pack#product",
+      "name": "Bluapple Classic 2-Pack",
+      "description": "Two reusable Bluapple ethylene-absorbing shells with two packets — covers two produce drawers for one full season (approximately 3 months per packet).",
+      "brand": { "@id": "https://thebluapple.com/#organization" },
+      "url": "https://thebluapple.com/products/bluapple-2-pack",
+      "audience": { "@id": "https://thebluapple.com/#audience-produce-freshness-seeker" },
+      "offers": {
+        "@type": "Offer",
+        "price": "16.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://thebluapple.com/products/bluapple-2-pack",
+        "seller": { "@id": "https://thebluapple.com/#organization" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#faq",
+      "url": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer",
+      "name": "Questions about how to keep produce fresh longer and reduce food waste",
+      "about": { "@id": "https://thebluapple.com/products/bluapple-2-pack#product" },
+      "audience": { "@id": "https://thebluapple.com/#audience-produce-freshness-seeker" },
+      "isPartOf": { "@id": "https://thebluapple.com/pages/how-to-keep-produce-fresh-longer#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I keep fruits and vegetables in the refrigerator fresh longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many fruits and vegetables release ethylene gas, a natural ripening hormone. In enclosed spaces like a refrigerator produce drawer, ethylene can build up and cause nearby produce to ripen faster and spoil sooner. Bluapple® absorbs ethylene gas in the refrigerator, helping reduce ethylene buildup that accelerates ripening in enclosed produce storage. For best results, place Bluapple® in your produce drawer or near ethylene-producing fruit and replace the Bluapple® packet every 3 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is ethylene gas and how does it affect produce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ethylene is a naturally occurring plant hormone released by many fruits as they ripen. In enclosed environments like a refrigerator drawer, ethylene can accumulate and speed ripening in nearby produce, which can lead to premature spoilage. Reducing ethylene exposure is one way to help keep produce fresh longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What absorbs ethylene gas in a refrigerator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bluapple absorbs ethylene gas in the refrigerator using a replaceable absorbent packet. Reducing ethylene buildup can help slow ripening and reduce premature spoilage in a fridge produce drawer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I use crisper drawers to keep produce fresh longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crispers work best when they aren't packed tight and the humidity setting matches what's inside. Use higher humidity for leafy greens and herbs, and lower humidity for fruits and produce that can rot quickly when wet. Avoid standing water and condensation, and keep high ethylene-emitting fruits separate from greens and other ethylene-sensitive items when possible. Bluapple absorbs ethylene gas in the refrigerator and can be placed in a crisper drawer to help reduce ethylene buildup and slow the ripening process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the three key factors in keeping produce fresh longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Produce lasts longest when you manage temperature, humidity, and ethylene gas. Cooler temperatures slow spoilage, proper humidity prevents wilting or sliminess, and reducing ethylene exposure helps slow ripening in enclosed storage. Bluapple absorbs ethylene gas in the refrigerator, helping reduce ethylene buildup that accelerates ripening in produce drawers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the easiest way to make fruits and vegetables last longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Store produce at the right temperature, keep it dry until you're ready to use it, and avoid overcrowding crisper drawers so air can circulate. Separate high ethylene-producing fruits so they don't speed ripening in nearby produce, and remove overripe items early to prevent a ripening cascade. Bluapple absorbs ethylene gas, which can help reduce ethylene buildup that accelerates ripening in enclosed produce storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I stop throwing away spoiled produce and save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A big source of grocery waste is from produce spoiling before you can use it. In a refrigerator drawer, ethylene gas from ripening fruit can build up and speed ripening in nearby produce. Bluapple absorbs ethylene gas in the refrigerator, helping reduce ethylene buildup so produce can stay fresh longer and you may throw away less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reduce produce waste each week without changing what I buy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Waste usually comes from two patterns: forgetting to eat fresh produce already on hand, and the presence of overripe produce which speeds the ripening of nearby fruits and vegetables. Remove overripe items promptly, store produce so air can circulate, and avoid mixing high ethylene fruits like bananas and avocados with leafy  greens and other ethylene-sensitive items. Bluapple absorbs ethylene gas in the refrigerator, which can help reduce ethylene buildup in produce drawers and give you more time to use fresh food."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I keep berries fresh longer and prevent mold in the fridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Berries usually fail from excess moisture and fast breakdown of delicate skins. Store them cold, keep them dry until you are ready to eat them, and avoid sealing them while wet. Remove any damaged or moldy berries right away so they do not spread moisture and microbes to the rest. Bluapple absorbs ethylene gas in the refrigerator and can be placed in a crisper drawer or near stored fruit to help reduce ethylene buildup that accelerates ripening."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I keep leafy greens crisp longer in the fridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leafy greens stay crisp with high humidity and controlled moisture: too dry and they wilt, too wet and they can slime. Store greens loosely in a high humidity crisper, avoid pooled water, and remove damaged leaves promptly. Keep greens away from high ethylene fruits when possible because ethylene exposure can speed yellowing and decline in enclosed storage. Bluapple absorbs ethylene gas in the refrigerator and can be placed in a produce drawer to help reduce ethylene buildup that accelerates ripening."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}
+{% if request.path == '/pages/make-fresh-produce-last-all-week' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#webpage",
+      "url": "https://thebluapple.com/pages/make-fresh-produce-last-all-week",
+      "name": "How to Make Fresh Produce Last All Week",
+      "description": "Why fresh produce goes bad mid-week — and how absorbing ethylene gas in your refrigerator drawer helps it last longer.",
+      "publisher": { "@id": "https://thebluapple.com/#organization" },
+      "about": { "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#article" },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "h2", "p"]
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#article",
+      "headline": "How to Make Fresh Produce Last All Week",
+      "description": "Why fresh produce goes bad mid-week — and how absorbing ethylene gas in your refrigerator drawer helps it last longer.",
+      "url": "https://thebluapple.com/pages/make-fresh-produce-last-all-week",
+      "publisher": { "@id": "https://thebluapple.com/#organization" },
+      "author": { "@id": "https://thebluapple.com/#organization" },
+      "mainEntityOfPage": { "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#webpage" }
+    },
+    {
+      "@type": "Audience",
+      "@id": "https://thebluapple.com/#audience-produce-shopper",
+      "audienceType": "Weekly grocery shoppers who buy fresh produce in quantity and regularly lose it to mid-week spoilage — including bulk buyers from Costco or similar retailers who need produce to last longer than a typical shopping cycle."
+    },
+    {
+      "@type": "Product",
+      "@id": "https://thebluapple.com/products/bluapple-2-pack#product",
+      "name": "Bluapple Classic 2-Pack",
+      "description": "Two reusable Bluapple ethylene-absorbing shells with two packets — covers two produce drawers for one full season (approximately 3 months per packet).",
+      "brand": { "@id": "https://thebluapple.com/#organization" },
+      "url": "https://thebluapple.com/products/bluapple-2-pack",
+      "audience": { "@id": "https://thebluapple.com/#audience-produce-shopper" },
+      "offers": {
+        "@type": "Offer",
+        "price": "16.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://thebluapple.com/products/bluapple-2-pack",
+        "seller": { "@id": "https://thebluapple.com/#organization" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#faq",
+      "url": "https://thebluapple.com/pages/make-fresh-produce-last-all-week",
+      "name": "Questions produce shoppers ask about keeping fresh food from spoiling mid-week",
+      "about": { "@id": "https://thebluapple.com/products/bluapple-2-pack#product" },
+      "audience": { "@id": "https://thebluapple.com/#audience-produce-shopper" },
+      "isPartOf": { "@id": "https://thebluapple.com/pages/make-fresh-produce-last-all-week#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "I buy fresh food with the best intentions at the start of the week, but it's gone bad before the end of the week — what can I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common culprit is ethylene gas — a natural ripening hormone released by fruits and vegetables in enclosed storage. It builds up in a closed crisper drawer and speeds ripening in everything stored nearby, often faster than you'd expect. Bluapple® absorbs ethylene gas in the refrigerator, helping reduce the buildup that causes produce to go downhill mid-week. Many shoppers find that produce they'd typically lose by Thursday lasts through the weekend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do produce savers actually work, or are they a gimmick?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The underlying science is real. Ethylene gas is a well-documented accelerant of ripening in enclosed storage, and absorbing it does slow the process — the same technology has been used in commercial produce storage and long-haul trucking for decades. Bluapple applies that same principle to a home refrigerator drawer. Results vary depending on what you're storing and how your fridge is configured, but the mechanism is sound. Customers commonly report produce lasting noticeably longer — some as much as twice as long."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Bluapple worth it, or should I just shop more often?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopping more often works — but it costs time. At $16.99 for a Classic 2-Pack (each packet lasts about 3 months), the math tips in Bluapple's favor quickly. One saved bag of spinach or an extra week from a bunch of greens covers the cost. The 2-Pack covers two produce drawers, making it practical for a typical household shopping week without requiring you to change when or how you shop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between an ethylene absorber and produce bags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Produce bags — silicone, breathable fabric, or similar — work primarily by controlling moisture and airflow around individual items. Ethylene absorbers like Bluapple® work differently: they absorb the ethylene gas that accumulates in your refrigerator drawer itself, slowing ripening in everything stored nearby. The two approaches address different causes of spoilage and can be used together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a Bluapple last before you have to replace it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Bluapple® packet absorbs ethylene for approximately 3 months. Bluapple offers a free refill reminder service so you don't have to track it yourself — sign up at the link below and you'll get an email when it's time to replace the packet. The shell is reusable; only the packet needs replacing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this work if I buy produce from Costco in bulk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — and bulk buyers often see the clearest results. When a large quantity of produce is stored in a drawer at once, ethylene buildup is faster because more items are producing it simultaneously. Bluapple absorbs that buildup, which is particularly useful when you need produce to last longer than a typical shopping cycle. Several customers specifically report Costco-sized bags of spring greens lasting two to three weeks instead of a few days."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}
+{% if request.path == '/pages/fresh-produce-going-bad-before-you-cook-it' %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#webpage",
+        "url": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it",
+        "name": "Fresh Produce Going Bad Before You Cook It? You're Probably Not Doing It Wrong",
+        "description": "Why fresh produce spoils before you can cook it — and how reducing ethylene buildup in your refrigerator drawer helps it last longer.",
+        "publisher": { "@id": "https://thebluapple.com/#organization" },
+        "about": { "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#article" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "h2", "p"]
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#article",
+        "headline": "Fresh Produce Going Bad Before You Cook It? You're Probably Not Doing It Wrong",
+        "description": "Why fresh produce spoils before you can cook it — and how reducing ethylene buildup in your refrigerator drawer helps it last longer.",
+        "url": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it",
+        "publisher": { "@id": "https://thebluapple.com/#organization" },
+        "author": { "@id": "https://thebluapple.com/#organization" },
+        "mainEntityOfPage": { "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#webpage" }
+      },
+      {
+        "@type": "Audience",
+        "@id": "https://thebluapple.com/#audience-solo-cook",
+        "audienceType": "People cooking for themselves or in single-person households who regularly buy fresh produce and lose it to spoilage before getting a chance to cook it — frustrated by waste and questioning whether fresh food is practical for solo cooking."
+      },
+      {
+        "@type": "Product",
+        "@id": "https://thebluapple.com/products/bluapple-2-pack#product",
+        "name": "Bluapple Classic 2-Pack",
+        "description": "Two reusable Bluapple ethylene-absorbing shells with two packets — covers two produce drawers for one full season (approximately 3 months per packet).",
+        "brand": { "@id": "https://thebluapple.com/#organization" },
+        "url": "https://thebluapple.com/products/bluapple-2-pack",
+        "audience": { "@id": "https://thebluapple.com/#audience-solo-cook" },
+        "offers": {
+          "@type": "Offer",
+          "price": "16.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://thebluapple.com/products/bluapple-2-pack",
+          "seller": { "@id": "https://thebluapple.com/#organization" }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#faq",
+        "url": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it",
+        "name": "Questions solo cooks ask about keeping fresh produce from going bad before they can use it",
+        "about": { "@id": "https://thebluapple.com/products/bluapple-2-pack#product" },
+        "audience": { "@id": "https://thebluapple.com/#audience-solo-cook" },
+        "isPartOf": { "@id": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I keep buying fresh food and it goes bad before I can cook it — what am I doing wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Probably nothing. This is one of the most common frustrations for anyone cooking for themselves, and it's not a skill problem — it's a chemistry problem. Fruits and vegetables release ethylene gas as they ripen. In a closed refrigerator drawer, that gas builds up and speeds ripening in everything stored nearby. So even produce you bought fresh can go downhill faster than it should, through no fault of your own. Bluapple® absorbs ethylene gas in the refrigerator, helping slow that process and giving you more time to actually cook the food you bought."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make groceries last longer when I'm just one person?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The core challenge for a single-person household is pace — most produce is packaged for families, and working through it alone takes longer than the packaging expects. A few things help without requiring any extra effort: keep high ethylene-producing fruits (bananas, avocados, apples) away from leafy greens and other vegetables, and reduce ethylene buildup in your crisper drawer overall. Bluapple® absorbs ethylene gas and is small enough to sit in a single produce drawer — it's particularly well-suited to smaller households where produce needs to stretch further between meals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it even worth buying fresh produce if you're only cooking for yourself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — and the math improves a lot when produce actually lasts. The reason fresh food feels impractical for solo cooking is usually spoilage: you buy a full bunch of kale, use half, and lose the rest before you get back to it. Reducing ethylene buildup can extend produce life enough to change that calculation. More meals out of what you bought, less in the trash, and fresh food starts making financial sense even for one person."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the easiest way to keep produce fresh longer in the fridge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two changes make the biggest difference and require no extra effort: separate high ethylene-producing fruits from your leafy greens, and reduce ethylene buildup in your crisper drawer. Bluapple® absorbs ethylene gas and can be placed directly in your produce drawer where it works passively — no changes to how you shop or how you cook."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there something I can just put in my fridge to make food last longer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Bluapple® is an ethylene gas absorber designed to sit in your refrigerator produce drawer and work on its own. You place it in the drawer, it absorbs the ethylene gas that builds up as produce ripens, and that slows the ripening process for everything stored nearby. Each packet lasts about 3 months. The Classic 2-Pack ($16.99) includes two reusable shells and two packets — enough for two produce drawers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Bluapple actually work, or is it a gimmick?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The science behind it is real. Ethylene gas is a naturally occurring plant hormone that accelerates ripening, and it does build up in enclosed refrigerator storage. Absorbing it does slow ripening. Bluapple® uses absorbent packet technology — the same principle that commercial produce storage facilities and long-haul trucking have used for decades, scaled down to a home refrigerator drawer. Results depend on what you're storing and how your fridge is set up, but the mechanism is sound and the product has over 7,000 reviews on Amazon."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+{% endif %}
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4101474326806579');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4101474326806579&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Privacy-friendly analytics by Found For AI -->
+<script async src="https://analytics.foundforai.com/js/pa-HlENCICnqgKCS5byJ7GKk.js"></script>
+<script>
+  window.foundforai=window.foundforai||function(){(foundforai.q=foundforai.q||[]).push(arguments)},foundforai.init=foundforai.init||function(i){foundforai.o=i||{}};
+  foundforai.init()
+</script>
+</head>
+<body id="{{ page_title | handle }}" class="gradient temp_{{template.name}} page_{{handle}}">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5H6BH7B"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      {{ "accessibility.skip_to_text" | t }}
+    </a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    </ul>
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}'
+      };
+
+      window.cartStrings = {
+        error: `{{ 'sections.cart.cart_error' | t }}`,
+        quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+      }
+
+      window.variantStrings = {
+        addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+        soldOut: `{{ 'products.product.sold_out' | t }}`,
+        unavailable: `{{ 'products.product.unavailable' | t }}`,
+      }
+
+      window.accessibilityStrings = {
+        imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+        shareSuccess: `{{ 'general.share.success_message' | t }}`,
+        pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+        playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+      }
+    </script>
+
+    {%- if settings.predictive_search_enabled -%}
+      <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    
+    <script src="{{ 'jquery-ui.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'custom-ck.js' | asset_url }}" defer="defer"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', a11yScripts);
+
+    function a11yScripts() {
+      setTimeout(() =>{
+      let a11yNav = document.querySelectorAll(".header__menu-item");
+      let a11yC = document.querySelectorAll(".cc-btn");
+      let a11ySlick = document.querySelectorAll(".slick-track");
+      let a11yDots = document.querySelectorAll(".slick-dots");
+      let a11yCol = document.querySelectorAll(".slick-slide");
+      let a11yAct = document.querySelector(".slick-active");
+      let a11yMenu = document.querySelectorAll(".menu-drawer__menu-item");
+      let a11yCollection = document.querySelectorAll(".collection-list__item");
+      let a11yKlav = document.querySelectorAll(".needsclick img");
+        
+        for(let i = 0; i < a11yNav.length; i++){
+          a11yNav[i].removeAttribute("role");
+        }
+              
+        for(let i = 0; i < a11yC.length; i++){
+          a11yC[i].removeAttribute("aria-label");
+        }
+              
+        for(let i = 0; i < a11ySlick.length; i++){
+          a11ySlick[i].removeAttribute("role");
+        }
+              
+        for(let i = 0; i < a11yDots.length; i++){
+          a11yDots[i].removeAttribute("role");
+          a11yDots[i].removeAttribute("aria-selected");
+        }
+                      
+        for(let i = 0; i < a11yCol.length; i++){
+          a11yCol[i].removeAttribute("role");
+          a11yCol[i].removeAttribute("aria-describedby");
+        }       
+        
+        for(let i = 0; i < a11yMenu.length; i++){
+          a11yMenu[i].removeAttribute("role");
+        }
+                
+        for(let i = 0; i < a11yCollection.length; i++){
+          a11yCollection[i].removeAttribute("aria-describedby");
+        }
+       
+                       
+        for(let i = 0; i < a11yKlav.length; i++){
+          a11yKlav[i].setAttribute("alt", "");
+        }
+       
+       
+        if(a11yAct){
+          a11yAct.removeAttribute("aria-selected");
+          a11yAct.removeAttribute("aria-controls");
+        } 
+      }, 800) 
+   }
+
+   {% comment %} $(document).ready(function(){
+      console.log('theme liquid ....');
+      const omnisendData = {
+    identifiers: [{ type: "email", id: 'order.itgeeks@gmail.com' }],
+    firstName: 'Tom',
+    lastName: 'j',
+    status: "subscribed"
+  };
+
+  $.ajax({
+    type: 'POST',
+    url: 'https://api.omnisend.com/v3/contacts',
+    headers: {
+      'Authorization': '68a38469ab4f8ff06d62f151-1NXZb6Zb9JkKE7xXeMmKtA3Dg4d7GJ8a9Iz9ijTxZyvo6gAW4r', // Replace with your actual key
+      'Content-Type': 'application/json'
+    },
+    data: JSON.stringify(omnisendData),
+    success: function(response) {
+      console.log('✅ Omnisend submission successful:', response);
+    },
+    error: function(xhr, status, error) {
+      console.error('❌ Omnisend submission error:', xhr.responseText || error);
+    }
+  });
+  }); {% endcomment %}
+
+  </script>
+   {% if request.path == '/blogs/blog/buying-fresh-food-that-goes-bad-before-you-cook-it-youre-not-alone' %}                                                      
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://thebluapple.com/blogs/blog/buying-fresh-food-that-goes-bad-before-you-cook-it-youre-not-alone#webpage",
+        "url": "https://thebluapple.com/blogs/blog/buying-fresh-food-that-goes-bad-before-you-cook-it-youre-not-alone",
+        "name": "Buying Fresh Food That Goes Bad Before You Cook It? You're Not Alone",
+        "publisher": { "@id": "https://thebluapple.com/#organization" },
+        "audience": { "@id": "https://thebluapple.com/#audience-solo-cook" },
+        "relatedLink": "https://thebluapple.com/pages/fresh-produce-going-bad-before-you-cook-it"
+      },
+      {
+        "@type": "Audience",
+        "@id": "https://thebluapple.com/#audience-solo-cook",
+        "audienceType": "People cooking for themselves or in single-person households who regularly buy fresh produce and lose it to spoilage before getting a chance to cook it — frustrated by waste and questioning whether fresh food is practical for solo cooking."
+      },
+      {
+        "@type": "FAQPage",                                                                                                                                      
+        "@id": "https://thebluapple.com/blogs/blog/buying-fresh-food-that-goes-bad-before-you-cook-it-youre-not-alone#faq",
+        "url": "https://thebluapple.com/blogs/blog/buying-fresh-food-that-goes-bad-before-you-cook-it-youre-not-alone",
+        "name": "Questions solo cooks ask when fresh food keeps going bad before they can use it",
+        "about": { "@id": "https://thebluapple.com/products/bluapple-2-pack#product" },
+        "audience": { "@id": "https://thebluapple.com/#audience-solo-cook" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does my fresh produce go bad before I can cook it?",                                                                                    
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fruits and vegetables release a natural gas called ethylene as they ripen. In a closed refrigerator drawer, that gas has nowhere to go — it builds up and speeds ripening in everything stored nearby. Produce you bought fresh on Sunday can go downhill by Tuesday through no fault of your own. Bluapple absorbs ethylene gas in your refrigerator drawer, slowing the ripening process and giving you more time to cook what you bought."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I keep buying fresh food and it goes bad before I can cook it — what am I doing wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Probably nothing. The most common cause is ethylene gas buildup in your refrigerator drawer — a natural byproduct of ripening that nobody warns you about. It is chemistry, not a skill problem. Bluapple absorbs ethylene gas passively in your fridge drawer and can help produce last longer without changing how you shop or cook."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a simple fix to keep groceries fresh longer without changing how I shop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Bluapple is an ethylene gas absorber you place directly in your refrigerator produce drawer. It works passively — no changes to your shopping habits or cooking routine. Each packet lasts about 3 months. The Classic 2-Pack ($16.99) covers two produce drawers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
+  {% if request.path == '/blogs/blog/why-your-produce-always-goes-bad-mid-week-and-the-fix-that-takes-30-seconds' %}
+  <script type="application/ld+json">                                                                                                                            
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",                                                                                                                                      
+        "@id": "https://thebluapple.com/blogs/blog/why-your-produce-always-goes-bad-mid-week-and-the-fix-that-takes-30-seconds#webpage",
+        "url": "https://thebluapple.com/blogs/blog/why-your-produce-always-goes-bad-mid-week-and-the-fix-that-takes-30-seconds",
+        "name": "Why Your Produce Always Goes Bad Mid-Week (And the Fix That Takes 30 Seconds)",
+        "publisher": { "@id": "https://thebluapple.com/#organization" },
+        "audience": { "@id": "https://thebluapple.com/#audience-produce-shopper" },
+        "relatedLink": "https://thebluapple.com/pages/make-fresh-produce-last-all-week"
+      },
+      {
+        "@type": "Audience",
+        "@id": "https://thebluapple.com/#audience-produce-shopper",
+        "audienceType": "Weekly grocery shoppers who buy fresh produce in quantity and regularly lose it to mid-week spoilage — including bulk buyers from Costco or similar retailers who need produce to last longer than a typical shopping cycle."
+      },
+      {
+        "@type": "FAQPage",                                                                                                                                      
+        "@id": "https://thebluapple.com/blogs/blog/why-your-produce-always-goes-bad-mid-week-and-the-fix-that-takes-30-seconds#faq",
+        "url": "https://thebluapple.com/blogs/blog/why-your-produce-always-goes-bad-mid-week-and-the-fix-that-takes-30-seconds",
+        "name": "Questions weekly shoppers ask about mid-week produce spoilage",
+        "about": { "@id": "https://thebluapple.com/products/bluapple-2-pack#product" },
+        "audience": { "@id": "https://thebluapple.com/#audience-produce-shopper" },
+        "mainEntity": [
+          {
+            "@type": "Question",                                                                                                                                 
+            "name": "Why does my produce always go bad by mid-week even though I just bought it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fruits and vegetables release ethylene gas as they ripen. In closed refrigerator spaces, this gas builds up and accelerates ripening in everything nearby — produce bought fresh on Sunday can be wilted by Wednesday. Temperature slows but does not eliminate this effect. Bluapple absorbs ethylene gas in your refrigerator drawer, helping produce last through the week."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I shop on Sunday and my produce is gone by Wednesday — what can I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The mid-week spoilage cycle is almost always caused by ethylene gas buildup in your crisper drawer. You are not shopping wrong — the gas your produce naturally releases is working against you. Bluapple absorbs ethylene gas passively, helping the produce you buy on Sunday last through Friday and beyond."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a quick fix to stop produce going bad mid-week?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Place a Bluapple in your refrigerator produce drawer. It absorbs ethylene gas — the ripening accelerant your produce naturally releases — slowing spoilage in everything stored nearby. Setup takes about 30 seconds. Each packet lasts approximately 3 months. The Classic 2-Pack ($16.99) covers two produce drawers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
+  </body>
+</html>

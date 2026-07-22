@@ -1,0 +1,43 @@
+{% if collection.all_tags.size > 0 %}
+<div class="form-horizontal">
+
+  <div class="facet-filters sorting caption">
+    <div class="facet-filters__field">
+      <h2 class="facet-filters__label caption-large text-body">
+        <label for="BrowseBy">Browse by</label>
+      </h2>
+
+      {% comment %}Good for /collections/all collection and regular collections{% endcomment %}
+      {% if collection.handle %}
+      {% capture collection_url %}/collections/{{ collection.handle }}{% unless collection.sort_by == blank %}?sort_by={{ collection.sort_by }}{% endunless %}{% endcapture %}
+      {% comment %}Good for automatic type collections{% endcomment %}
+      {% elsif collection.current_type %}
+      {% assign collection_url = collection.current_type | url_for_type | sort_by: collection.sort_by  %}
+      {% comment %}Good for automatic vendor collections{% endcomment %}
+      {% elsif collection.current_vendor %}
+      {% assign collection_url = collection.current_vendor | url_for_vendor | sort_by: collection.sort_by %}
+      {% endif %}
+      <div class="select">
+        <select name="BrowseBy" id="BrowseBy" class="facet-filters__sort select__select caption-large">
+          <option value="{{ collection_url }}">All </option>
+          {% for tag in collection.all_tags %}
+          {% capture new_url %}{{ tag | link_to_tag: tag | split: 'href="' | last | split: '"' | first }}{% endcapture %}
+          <option{% if current_tags contains tag %} selected{% endif %} value="{{ new_url }}">{{ tag }}</option>
+          {% endfor %}
+        </select>
+        {% render 'icon-caret' %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- <script>
+  $(function() {
+    $('#BrowseBy')
+      .bind('change', function() {
+        location.href = jQuery(this).val();
+      }
+    );
+  });
+</script> -->

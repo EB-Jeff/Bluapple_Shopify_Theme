@@ -1,0 +1,137 @@
+{
+  "sections": {
+    "marketplace_landing": {
+      "type": "bluapple-marketplace-landing",
+      "blocks": {
+        "proof_fresh": {
+          "type": "proof",
+          "settings": {
+            "text": "Keeps produce fresh 2-3x longer"
+          }
+        },
+        "proof_packet": {
+          "type": "proof",
+          "settings": {
+            "text": "Up to 90 days per packet"
+          }
+        },
+        "proof_shipping": {
+          "type": "proof",
+          "settings": {
+            "text": "Free shipping on direct orders"
+          }
+        },
+        "shopify": {
+          "type": "channel",
+          "settings": {
+            "featured": true,
+            "badge": "Best direct option",
+            "initials": "B",
+            "title": "Shop Bluapple Direct",
+            "subtitle": "Buy from our official Shopify store.",
+            "link": "shopify://collections/bluapple-products",
+            "cta": "Shop direct",
+            "open_new_tab": false
+          }
+        },
+        "amazon": {
+          "type": "channel",
+          "settings": {
+            "featured": false,
+            "badge": "Marketplace",
+            "initials": "A",
+            "title": "Amazon",
+            "subtitle": "Buy from The Bluapple Company on Amazon.",
+            "link": "https://www.amazon.com/stores/TheBluappleCompany/page/2423A47B-D17A-409C-B2DC-B3FDAF6F418D",
+            "cta": "Shop Amazon",
+            "open_new_tab": true
+          }
+        },
+        "tiktok": {
+          "type": "channel",
+          "settings": {
+            "featured": false,
+            "badge": "Social shop",
+            "initials": "T",
+            "title": "TikTok Shop",
+            "subtitle": "Shop Bluapple where you found us.",
+            "link": "",
+            "cta": "Shop TikTok",
+            "open_new_tab": true
+          }
+        },
+        "walmart": {
+          "type": "channel",
+          "settings": {
+            "featured": false,
+            "badge": "",
+            "initials": "W",
+            "title": "Walmart",
+            "subtitle": "Check Walmart availability.",
+            "link": "",
+            "cta": "Shop Walmart",
+            "open_new_tab": true
+          }
+        },
+        "ebay": {
+          "type": "channel",
+          "settings": {
+            "featured": false,
+            "badge": "",
+            "initials": "E",
+            "title": "eBay",
+            "subtitle": "Check eBay availability.",
+            "link": "",
+            "cta": "Shop eBay",
+            "open_new_tab": true
+          }
+        },
+        "support_waste": {
+          "type": "support",
+          "settings": {
+            "heading": "Reduce wasted produce",
+            "text": "Bluapple helps absorb ethylene gas, the natural ripening signal that can speed spoilage."
+          }
+        },
+        "support_checkout": {
+          "type": "support",
+          "settings": {
+            "heading": "Choose your checkout",
+            "text": "Use the marketplace or store account that is most convenient for you."
+          }
+        },
+        "support_groceries": {
+          "type": "support",
+          "settings": {
+            "heading": "Made for everyday groceries",
+            "text": "Use Bluapple in fridge drawers, containers, or countertop produce bowls."
+          }
+        }
+      },
+      "block_order": [
+        "proof_fresh",
+        "proof_packet",
+        "proof_shipping",
+        "shopify",
+        "amazon",
+        "tiktok",
+        "walmart",
+        "ebay",
+        "support_waste",
+        "support_checkout",
+        "support_groceries"
+      ],
+      "settings": {
+        "eyebrow": "As seen on social",
+        "heading": "Ready to make your produce last longer?",
+        "text": "<p>Choose your preferred checkout and get Bluapple from the store you already use. Bluapple helps absorb ethylene gas so fresh fruits and vegetables can stay fresh longer.</p>",
+        "image": "shopify://shop_images/classic-blue-apple.png",
+        "channel_heading": "Where would you like to buy?",
+        "channel_text": "<p>Pick the marketplace that is easiest for you. Availability, price, and shipping may vary by channel.</p>"
+      }
+    }
+  },
+  "order": [
+    "marketplace_landing"
+  ]
+}

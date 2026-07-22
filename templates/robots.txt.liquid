@@ -1,0 +1,112 @@
+{% for group in robots.default_groups %}
+{{ group.user_agent }}
+{% for rule in group.rules %}
+{{ rule }}
+{% endfor %}
+{% endfor %}
+
+# ============================================
+# AI Search & Retrieval Crawlers (Allow)
+# These surface Bluapple in AI answers and citations
+# ============================================
+
+# OpenAI (search + user-initiated browsing)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (search + user-initiated retrieval)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Google (search-side + user-driven fetchers)
+User-agent: GoogleOther
+User-agent: Google-NotebookLM
+Allow: /
+
+# Apple (Siri, Spotlight, Apple Intelligence search)
+User-agent: Applebot
+Allow: /
+
+# Microsoft / DuckDuckGo
+User-agent: DuckAssistBot
+Allow: /
+
+# Mistral (user-initiated retrieval)
+User-agent: MistralAI-User
+Allow: /
+
+# You.com
+User-agent: YouBot
+Allow: /
+
+# xAI / Grok (documented but inconsistently honored)
+User-agent: GrokBot
+User-agent: xAI-Grok
+User-agent: Grok-DeepSearch
+User-agent: Grok
+User-agent: xAI
+Allow: /
+
+
+# ============================================
+# AI Training Crawlers (Block)
+# These scrape content for model training with no citation back
+# ============================================
+
+# OpenAI training
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic training
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+Disallow: /
+
+# Google training (Gemini, Vertex AI)
+User-agent: Google-Extended
+Disallow: /
+
+# Apple training opt-out
+User-agent: Applebot-Extended
+Disallow: /
+
+# Meta training
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+Disallow: /
+
+# Cohere training
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# ByteDance (TikTok/Doubao) — aggressive crawler
+User-agent: Bytespider
+Disallow: /
+
+# Amazon (Alexa/Rufus) training
+User-agent: Amazonbot
+Disallow: /
+
+# Common Crawl — feeds most open-source LLM training datasets
+User-agent: CCBot
+Disallow: /
+
+# Other training/scraping
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: webzio-extended
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+Disallow: /
+
+Sitemap: https://thebluapple.com/sitemap.xml

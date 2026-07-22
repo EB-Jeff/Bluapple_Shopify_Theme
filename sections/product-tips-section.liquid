@@ -1,0 +1,218 @@
+<div class="produce-tips-container page-width">
+  {% for block in section.blocks %}
+    <div class="main_products_pop" data-title="{{ block.settings.fruit_vegetable }}">   
+      {% if block.type == 'tips' %}
+      
+      <div class="product_storages">        
+        <img src="{{ block.settings.image | img_url : '200x200', crop: 'center' }}" alt="{{ block.settings.image.alt | escape }}" width="" height="" loading="lazy">
+        <span class="pop_up_heading"> {{ block.settings.fruit_vegetable }}</span>
+      </div>
+      
+      <div class="new_pop_up" role="dialog" aria-modal="true" aria-labelledby="popup-{{ forloop.index }}">
+        <div class="new_content">
+          <h5 class="tip_intro">Produce Information / Storage Tips <img src="https://cdn.shopify.com/s/files/1/0093/1617/1827/files/bluapple-medium.jpg?1493" style="float: none;" alt="Bluapple Logo" width="" height="" loading="lazy"></h5>
+          <p>Use a Bluapple® to absorb ethylene gas to extend the life of produce.</p>  
+          <h3> {{ block.settings.fruit_vegetable }} </h3>
+          <span role="button" class="itg_pop_clos" aria-label="Close popup"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+          <div class="main_produce">  
+            <div class="production_data">
+              {% if block.settings.ethylene_production != blank  %}     
+                <p> <stong> Ethylene Production</stong> : {{ block.settings.ethylene_production }} </p>   
+              {% endif %}   
+              {% if block.settings.ethylene_sensitivity != blank  %}    
+                <p> <stong> Ethylene Sensitivity</stong> : {{ block.settings.ethylene_sensitivity }} </p>
+              {% endif %}  
+              {% if block.settings.optimal_humidity != blank  %}     
+                <p> <stong> Optimal Humidity</stong> : {{ block.settings.optimal_humidity }} </p>
+              {% endif %}   
+              {% if block.settings.storage_temperature != blank  %}   
+                <p> <stong> Storage Temperature</stong> : {{ block.settings.storage_temperature }} </p>  
+              {% endif %}   
+              {% if block.settings.where_store_it != blank  %}     
+                <p> <stong> Where to store it</stong> : {{ block.settings.where_store_it }} </p>
+              {% endif %}   
+              {% if block.settings.veggiezips_bag != blank  %}     
+                <p> <stong> VeggieZips Bag</stong> : {{ block.settings.veggiezips_bag }} </p>
+              {% endif %}  
+              {% if block.settings.damp_dry != blank  %}     
+                <p> <stong> Damp or Dry HydroLiner</stong> : {{ block.settings.damp_dry  }} </p>
+              {% endif %} 
+              {% if block.settings.wash_cut != blank  %}     
+                <p> <stong> Wash or cut before storing?</stong> : {{ block.settings.wash_cut  }} </p>
+              {% endif %} 
+            </div>  
+            
+            <div class="vegetable_img">
+              {% if block.settings.image != blank  %}      
+                <img src="{{ block.settings.image | img_url : '280x'}}" alt="{{ block.settings.image.alt | escape }}" width="" height="" loading="lazy">
+              {% endif %} 
+            </div>   
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>   
+  {% endfor %}
+</div>
+<p class="search_error" role="alert" aria-live="polite"> Produce Not Found  </p>
+
+<script>
+$(document).ready(function() {
+
+$(".main_products_pop").click(function(){
+  //$(this).addClass('active').siblings().removeClass('active');
+  $(this).closest('.main_products_pop').find('.new_pop_up').fadeIn(200);
+});
+$(document).on("click", ".itg_pop_clos", function(){
+  //$(this).parent(".main_products_pop").removeClass('active');
+  $(this).closest('.main_products_pop').find('.new_pop_up').fadeOut(400);
+});
+  
+});
+</script>
+
+
+
+ 
+{% schema %}
+  {
+    "name": "Produce Storage Tips Sec",
+    "settings": [
+    ],
+    "blocks": [
+    {
+    "name": "Tips",
+    "type": "tips",
+    "settings": [
+      {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+      },
+      {
+      "type": "text",
+      "id": "fruit_vegetable",
+      "label": "Fruit/Vegetable"
+      },
+      {
+      "type": "text",
+      "id": "ethylene_production",
+      "label": "Ethylene Production"
+      },
+      {
+      "type": "text",
+      "id": "ethylene_sensitivity",
+      "label": "Ethylene Sensitivity"
+      },
+      {
+      "type": "text",
+      "id": "optimal_humidity",
+      "label": "Optimal Humidity"
+      },
+      {
+      "type": "text",
+      "id": "storage_temperature",
+      "label": "Storage Temperature"
+      },
+      {
+      "type": "text",
+      "id": "where_store_it",
+      "label": "Where to store it"
+      },
+      {
+      "type": "text",
+      "id": "veggiezips_bag",
+      "label": "VeggieZips Bag"
+      },
+      {
+      "type": "text",
+      "id": "damp_dry",
+      "label": "Damp or Dry HydroLiner"
+      },
+      {
+      "type": "text",
+      "id": "wash_cut",
+      "label": "Wash or cut before storing?"
+      }
+    ]
+    }
+    ],
+                
+  "presets": [
+    {
+      "name": "Produce Storage Tips Sec"
+
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
+
+<style>
+.new_pop_up{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transform: scale(1.1);
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+  z-index: 10000;
+}
+.new_content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    width: 700px;
+    overflow: hidden;
+} 
+.itg_pop_clos {
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    transition: ease .25s all;   
+    font-size: 32px;
+    text-align: center;
+    line-height: 40px;
+    border: 2px solid #000;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.main_products_pop {
+    width: 20%;
+}
+.new_content p {
+    font-weight: 700;
+}
+.product_storages span {
+    color: #e42c00;
+} 
+.main_produce {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+.production_data {
+    width: 50%;
+}
+.vegetable_img {
+    width: 50%;
+}  
+.new_pop_up h3 {
+    text-transform: capitalize;
+}  
+</style>

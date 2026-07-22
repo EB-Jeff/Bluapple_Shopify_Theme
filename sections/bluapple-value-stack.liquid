@@ -1,0 +1,119 @@
+<section class="bluapple-section bluapple-value-stack">
+  <div class="bluapple-page-width">
+    <div class="bluapple-section-header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div>{{ section.settings.text }}</div>
+      {% endif %}
+    </div>
+
+    <div class="bluapple-value-stack__grid">
+      <div class="bluapple-value-stack__media">
+        {% if section.settings.image != blank %}
+          <img
+            srcset="
+              {%- if section.settings.image.width >= 540 -%}{{ section.settings.image | image_url: width: 540 }} 540w,{%- endif -%}
+              {%- if section.settings.image.width >= 760 -%}{{ section.settings.image | image_url: width: 760 }} 760w,{%- endif -%}
+              {%- if section.settings.image.width >= 980 -%}{{ section.settings.image | image_url: width: 980 }} 980w,{%- endif -%}
+              {%- if section.settings.image.width >= 1240 -%}{{ section.settings.image | image_url: width: 1240 }} 1240w,{%- endif -%}
+              {{ section.settings.image | image_url }} {{ section.settings.image.width }}w"
+            src="{{ section.settings.image | image_url: width: 980 }}"
+            sizes="(min-width: 990px) 46vw, 100vw"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            loading="lazy"
+            alt="{{ section.settings.image.alt | escape }}"
+          >
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+
+      <div class="bluapple-value-stack__cards">
+        {% for block in section.blocks %}
+          <article class="bluapple-value-card" {{ block.shopify_attributes }}>
+            <div class="bluapple-value-card__icon" aria-hidden="true">{{ block.settings.icon | escape }}</div>
+            <div>
+              <h3>{{ block.settings.heading | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bluapple value stack",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The everyday problem"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh food should not become a race against the clock."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Most shoppers do not need more fridge gadgets. They need a simple way to slow premature ripening, protect expensive produce, and make healthy food easier to use before it spoils.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon text",
+          "default": "1"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Reduce wasted produce"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Absorb ethylene gas before it builds up around fruits and vegetables."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bluapple value stack",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "1", "heading": "Reduce wasted produce", "text": "Absorb ethylene gas before it builds up around fruits and vegetables." } },
+        { "type": "benefit", "settings": { "icon": "2", "heading": "Stretch every grocery run", "text": "Help berries, greens, apples, citrus, and more stay usable for longer." } },
+        { "type": "benefit", "settings": { "icon": "3", "heading": "Keep the routine simple", "text": "Place Bluapple where produce is stored, replace the packet, and let it work quietly." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

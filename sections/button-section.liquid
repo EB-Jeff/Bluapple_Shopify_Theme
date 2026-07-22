@@ -1,0 +1,42 @@
+<div class="button-section">
+  <a{% if section.settings.button_link == blank %} role="link" aria-disabled="true"{% else %} href="{{ section.settings.button_link }}"{% endif %} class="button{% if section.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}" {{ block.shopify_attributes }}>
+    {{ section.settings.button_label | escape }}
+  </a>
+</div>
+
+{% schema %}
+  {
+    "name": "Button",
+    "settings": [
+      {
+        "type": "text",
+        "id": "button_label",
+        "default": "Button label",
+        "label": "t:sections.rich-text.blocks.button.settings.button_label.label"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "t:sections.rich-text.blocks.button.settings.button_link.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_style_secondary",
+        "default": false,
+        "label": "t:sections.rich-text.blocks.button.settings.button_style_secondary.label"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Button Section"
+      
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

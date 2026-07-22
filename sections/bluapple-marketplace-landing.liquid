@@ -1,0 +1,245 @@
+<section class="bluapple-section bluapple-marketplace-landing">
+  <div class="bluapple-page-width bluapple-marketplace-landing__hero">
+    <div class="bluapple-marketplace-landing__copy">
+      {% if section.settings.eyebrow != blank %}
+        <p class="bluapple-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="bluapple-marketplace-landing__text">{{ section.settings.text }}</div>
+      {% endif %}
+
+      <div class="bluapple-marketplace-landing__quick-proof" aria-label="Bluapple benefits">
+        {% for block in section.blocks %}
+          {% if block.type == 'proof' %}
+            <span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bluapple-marketplace-landing__media">
+      {% if section.settings.image != blank %}
+        <img
+          srcset="
+            {%- if section.settings.image.width >= 540 -%}{{ section.settings.image | image_url: width: 540 }} 540w,{%- endif -%}
+            {%- if section.settings.image.width >= 760 -%}{{ section.settings.image | image_url: width: 760 }} 760w,{%- endif -%}
+            {%- if section.settings.image.width >= 980 -%}{{ section.settings.image | image_url: width: 980 }} 980w,{%- endif -%}
+            {%- if section.settings.image.width >= 1240 -%}{{ section.settings.image | image_url: width: 1240 }} 1240w,{%- endif -%}
+            {{ section.settings.image | image_url }} {{ section.settings.image.width }}w"
+          src="{{ section.settings.image | image_url: width: 980 }}"
+          sizes="(min-width: 990px) 42vw, 100vw"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          alt="{{ section.settings.image.alt | escape }}"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="bluapple-marketplace-landing__purchase-band">
+    <div class="bluapple-page-width">
+      <div class="bluapple-section-header bluapple-section-header--center">
+        {% if section.settings.channel_heading != blank %}
+          <h2>{{ section.settings.channel_heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.channel_text != blank %}
+          <div>{{ section.settings.channel_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="bluapple-marketplace-grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'channel' %}
+            <a
+              class="bluapple-marketplace-card{% if block.settings.featured %} bluapple-marketplace-card--featured{% endif %}"
+              {% if block.settings.link == blank %}role="link" aria-disabled="true"{% else %}href="{{ block.settings.link }}"{% endif %}
+              {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {% if block.settings.badge != blank %}
+                <span class="bluapple-marketplace-card__badge">{{ block.settings.badge | escape }}</span>
+              {% endif %}
+              <div class="bluapple-marketplace-card__top">
+                <span class="bluapple-marketplace-card__icon" aria-hidden="true">{{ block.settings.initials | escape }}</span>
+                <div>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  {% if block.settings.subtitle != blank %}
+                    <p>{{ block.settings.subtitle | escape }}</p>
+                  {% endif %}
+                </div>
+              </div>
+              <span class="bluapple-marketplace-card__cta">{{ block.settings.cta | escape }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="bluapple-page-width bluapple-marketplace-landing__support">
+    {% for block in section.blocks %}
+      {% if block.type == 'support' %}
+        <article {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.heading | escape }}</strong>
+          <p>{{ block.settings.text | escape }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marketplace landing",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "As seen on social"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to make your produce last longer?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Choose your preferred checkout and get Bluapple from the store you already use. Bluapple helps absorb ethylene gas so fresh fruits and vegetables can stay fresh longer.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero product image"
+    },
+    {
+      "type": "text",
+      "id": "channel_heading",
+      "label": "Channel heading",
+      "default": "Where would you like to buy?"
+    },
+    {
+      "type": "richtext",
+      "id": "channel_text",
+      "label": "Channel text",
+      "default": "<p>Pick the marketplace that is easiest for you. Availability, price, and shipping may vary by channel.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "channel",
+      "name": "Purchase channel",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Feature this card",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "text",
+          "id": "initials",
+          "label": "Icon initials",
+          "default": "B"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bluapple Store"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Buy direct from The Bluapple Company."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "CTA label",
+          "default": "Shop now"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open in a new tab",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "name": "Quick proof",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Keeps produce fresh 2-3x longer"
+        }
+      ]
+    },
+    {
+      "type": "support",
+      "name": "Support point",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Simple to use"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Place Bluapple where you store produce and replace the packet as needed."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace landing",
+      "blocks": [
+        { "type": "proof" },
+        { "type": "proof", "settings": { "text": "Free shipping on direct orders" } },
+        { "type": "proof", "settings": { "text": "Up to 90 days per packet" } },
+        { "type": "channel", "settings": { "featured": true, "badge": "Direct", "initials": "B", "title": "Shop Bluapple Direct", "subtitle": "Buy from our official Shopify store.", "cta": "Shop direct" } },
+        { "type": "channel", "settings": { "badge": "Marketplace", "initials": "A", "title": "Amazon", "subtitle": "Buy from The Bluapple Company on Amazon.", "cta": "Shop Amazon", "open_new_tab": true } },
+        { "type": "channel", "settings": { "initials": "T", "title": "TikTok Shop", "subtitle": "Shop Bluapple where you found us.", "cta": "Shop TikTok", "open_new_tab": true } },
+        { "type": "channel", "settings": { "initials": "W", "title": "Walmart", "subtitle": "Check Walmart availability.", "cta": "Shop Walmart", "open_new_tab": true } },
+        { "type": "channel", "settings": { "initials": "E", "title": "eBay", "subtitle": "Check eBay availability.", "cta": "Shop eBay", "open_new_tab": true } },
+        { "type": "support", "settings": { "heading": "Reduce wasted produce", "text": "Bluapple helps absorb ethylene gas, the natural ripening signal that can speed spoilage." } },
+        { "type": "support", "settings": { "heading": "Choose your checkout", "text": "Use the marketplace or store account that is most convenient for you." } },
+        { "type": "support", "settings": { "heading": "Made for everyday groceries", "text": "Use Bluapple in fridge drawers, containers, or countertop produce bowls." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

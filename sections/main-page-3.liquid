@@ -1,0 +1,246 @@
+<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="popupoverlay"></div>
+<div class="popup-content manage_popup_deta_ck" style="display:none;"></div>
+
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <h1 class="main-page-title page-title h0">
+    {{ page.title | escape }}
+  </h1>
+  <div class="rte">
+    <div class="custom_container_full">
+      <div class="inner_content">
+        {{ page.content }}
+      </div>
+      <div class="loader itg_loader">0</div>
+      {% if customer %}
+        <div id="reminder_manager_" style="display:none;"  class="total_remider_deta" data-email="{{ customer.email }}">
+          <div class="customer_reminders">
+              <table>
+                  <thead>
+                      <tr>
+                          <th>Sr No.</th>
+                          <th>Reminder Name</th>
+                          <th>Start Date</th>
+                          <th>Duration</th>
+                          <th>Next Reminder Date</th>
+                          <th>Last Received</th>
+                          <th>Manage Reminder</th>
+                          <th>Status</th>
+                          <th>Subscribe/Unsubscribe</th>
+                      </tr>
+                  </thead>
+                  <tbody id="reminder_deta_itg"></tbody>
+              </table>
+          </div>
+          <div class="add_new_reminder">
+            <button class="add_more_refil_reminder_submission">
+              Add more refill reminders
+            </button>
+            <div class="minimum_reminder_manager">
+              Minimum five refill reminders available for blue apple packet please remove or update current refill reminders.
+            </div>
+            <div class="custom_container custom_acordian_">
+              <div class="inner_content">
+                {{ section.settings.form_content_text }}     
+              </div>
+                <div class="custom-refill-form second_time_reminder">
+                 <form class="form_submission_reminder" action="" method="POST" enctype="multipart/form-data" data-fname="{{ customer.first_name }}" data-lname="{{ customer.last_name }}">
+                    <div class="content flex-wrap block-container">
+                        <div class="globo-form-control layout-1-column">
+                          <label for="56654-email" class="flat-label globo-label ">
+                            <span class="label-content" data-label="Email">{{ section.settings.label_email }}*</span>
+                          </label>
+                          <div class="globo-form-input">
+                              <input title="Enter your Email Address" required="" {% if customer %} readonly value="{{ customer.email }}" {% else %}  value="" {% endif %} type="text" data-type="email" class="flat-input" name="email" placeholder="Email">
+                          </div>
+                        </div>
+                       
+                      <div class="globo-form-control layout-1-column">
+                        <label for="56654-datetime" class="flat-label globo-label ">
+                          <span class="label-content" data-label="Date you started using Bluapple® and/or replaced your old packets">{{ section.settings.date_bluapple }}*</span></label>
+                        <div class="globo-form-input">
+                          <input required="" class="flat-input flatpickr-input datepicker " name="startdate">
+                        </div>
+                      </div>
+                      
+                      <input required="" type="hidden" name="submissionmethed" class="flat-input flatpickr-input" value="first_submission">
+                      
+                      <div class="globo-form-control layout-1-column">
+                        <label for="56654-datetime" class="flat-label globo-label ">
+                          <span class="label-content" data-label="Date you started using Bluapple® and/or replaced your old packets">{{ section.settings.replace_days }}*</span>
+                        </label>
+                        <div class="globo-form-input">
+                          <select title="Reminder Duration" name="reminderduration" id="reminder_duration">
+                            <option value="90">90 days Recommended</option>
+                            <option value="60">60 Days</option>
+                            <option value="120">120 Days</option>
+                          </select>          
+                        </div>
+                      </div>
+  
+                       <div class="globo-form-control layout-1-column">
+                          <label for="56654-email" class="flat-label globo-label ">
+                            <span class="label-content" data-label="Email">{{ section.settings.packets_name }}</span>
+                          </label>
+                          <div class="globo-form-input">
+                            <input title="Reminder Name" type="text" data-type="text" class="flat-input" name="remindername">
+                          </div>
+                        </div>
+                      
+                        <div class="globo-form-control layout-1-column" data-default-value="Yes, sign me up!">
+                          <label class="flat-label globo-label ">
+                            <span class="label-content" data-label="Do you want to be kept up to date on Bluapple® news and exclusive offers?">{{ section.settings.offer }}</span>
+                          </label>
+                         <ul class="flex-wrap">
+                          <li class="globo-list-control option-1-column">
+                              <div class="radio-wrapper">
+                                  <input class="radio-input" id="sign_me_up"  checked="" type="radio" data-type="radio" name="Notificationsaction" presence="" value="Yes, sign me up!">
+                                  <label class="radio-label globo-option" for="sign_me_up">{{ section.settings.radio_one_text }}</label>
+                              </div>
+                          </li>
+                          <li class="globo-list-control option-1-column">
+                              <div class="radio-wrapper">
+                                  <input class="radio-input" id="no_sign_me_up" type="radio"  data-type="radio" name="Notificationsaction" presence="" value="No, only send me refill reminders">
+                                  <label class="radio-label globo-option" for="no_sign_me_up">{{ section.settings.radio_two_text }}</label>
+                              </div>
+                          </li>
+                        </ul>
+                        </div>
+                  </div>
+                   
+                  <div class="content success_message">
+                    <h4>{{ section.settings.sucess_message }}</h4>
+                    <a href="/pages/refil-reminders-manage" class="manage_reminders_but">{{ section.settings.sucess_mabage_reminder }}</a>
+                  </div>
+                  <button class="action submit flat-button reminder_submission">
+                    Submit
+                  </button>
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:none;" id="reminder_not_found" class="total_remider_deta" data-email="{{ customer.email }}">        
+            <a href="/pages/mybluapple-refill-reminders-new" class="sign_in_button">Set Up Your First Reminder</a>
+        </div>
+      {% else %}
+           <style>
+         .loader.itg_loader {
+              display: none !important;
+          }
+        </style>
+        <a href="{{ routes.account_login_url }}?by-reminders" class="sign_in_button">{{ section.settings.account_label }}</a>
+      {% endif %}
+     </div>
+  </div>
+</div>
+{% # theme-check-disable ParserBlockingScript %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+{% # theme-check-enable ParserBlockingScript %}
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type":"richtext",
+      "id":"form_content_text",
+      "label":"Content"
+    },
+    {
+        "type":"text",
+        "id":"label_email",
+        "label":"Email Label"
+      },
+      {
+        "type":"text",
+        "id":"packets_name",
+        "label":"Packets Name"
+      },
+      {
+        "type":"text",
+        "id":"date_bluapple",
+        "label":"Date"
+      },
+      {
+        "type":"text",
+        "id":"replace_days",
+        "label":"Duration days"
+      },
+      {
+        "type":"text",
+        "id":"offer",
+        "label":"Offer text"
+      },
+      {
+        "type":"text",
+        "id":"radio_one_text",
+        "label":"Radio Label 1"
+      },
+      {
+        "type":"text",
+        "id":"radio_two_text",
+        "label":"Radio Label 2"
+      },
+      {
+        "type":"text",
+        "id":"sucess_message",
+        "label":"Sucess Message"
+      },
+      {
+        "type":"text",
+        "id":"sucess_mabage_reminder",
+        "label":"Reminder Sucess Label"
+      },
+    {
+        "type":"text",
+        "id":"account_label",
+        "label":"Account sign in Label",
+       "default": "Sign in to your account and manage your refill reminders."
+      }
+  ]
+}
+{% endschema %}

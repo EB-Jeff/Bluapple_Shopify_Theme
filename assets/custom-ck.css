@@ -1,0 +1,535 @@
+ul.flex-wrap {
+    display: inline-block;
+    margin: 0;
+}
+  li.globo-list-control {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+}
+  .content.success_message {
+    color: #237301 !important;
+    display: none; 
+    margin-bottom: 30px;
+}
+  .content.success_message h4 {
+    color: #237301 !important;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+  .custom_container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  button.action.submit.flat-button.reminder_submission {
+    display: inline-block;
+    position: relative;
+    background-color: #62a403!important;
+    border-color: #62a403!important;
+    color: #fff!important;
+    font-size: 16px!important;
+    font-family: Roboto!important;
+    border-radius: 6px!important;
+    width: 150px!important;
+    padding: 15px!important;
+    border: navajowhite;
+    cursor: pointer;
+}
+  
+  .form_submission_reminder input.flat-input {
+    display: block;
+    height: 40px;
+    padding: 10px 12px;
+    color: #000;
+    background-color: #f1f1f1;
+    border-radius: 2px;
+    font-size: var(--gfb-form-default-font-size);
+    position: relative;
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(50,50,93,.15), 0 1px 0 rgba(0,0,0,.02);
+    transition: box-shadow .15s ease;
+    outline: none;
+    background-image: none !important;
+    box-shadow: none;
+    border: navajowhite;
+    border-radius: 6px;
+  }
+  
+  .globo-form-control.layout-1-column {
+    margin-bottom: 20px;
+  }
+  select#reminder_duration {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 15px;
+    background: #f1f1f1;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    box-shadow: none;
+}
+form.form_submission_reminder {
+  margin-top: 30px;
+}
+.radio-wrapper {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
+}
+.globo-form-control.layout-1-column {
+  margin-bottom: 20px;
+}
+button.action.submit.flat-button.reminder_submission.submission_proc {
+  cursor: no-drop;
+}
+a.sign_in_button:hover {
+    color: #fff;
+}
+a.sign_in_button {
+    border: honeydew;
+    display: block;
+    padding: 6px 15px;
+    cursor: pointer;
+    background: #237301;
+    color: #fff;
+    border-radius: 6px;
+    margin: 20px auto;
+    max-width: 300px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.customer_reminders table {
+    width: 100%;
+    overflow: auto;
+    table-layout: auto !important;
+    border-style: none !important;
+}
+.customer_reminders {
+    width: 100%;
+    display: inline-block;
+    overflow: auto;
+}
+tr {
+    text-align: center;
+}
+div#reminder_manager_ {
+    margin-top: 40px;
+}
+button.reminder_manager {
+    background: #fff;
+    border: none;
+    padding: 7px 12px;
+    color: #000;
+    font-weight: 500;
+    font-size: 12px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+button.btninactive {
+    border: none;
+    display: inline-block;
+    background: bisque;
+    color: #000;
+    padding: 3px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: inherit;
+    max-width: 75px;
+    width: 100%;
+    text-align: center;
+    text-transform: capitalize;
+}
+button.btnactive {
+    border: none;
+    display: inline-block;
+    background: #237301;
+    color: #fff;
+    padding: 3px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: inherit;
+    max-width: 75px;
+    width: 100%;
+    text-align: center;
+    text-transform: capitalize;
+}
+button.unsubscribe_reminder {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    padding: 7px 12px;
+    color: #000;
+    font-weight: 500;
+    border-radius: 5px;
+    max-width: 100px;
+    width: 100%;
+    cursor: pointer;
+    text-transform: capitalize;
+    font-size: 12px;
+}
+span.align_ment {
+    margin-left: 2px;
+}
+.popup.manage_reminder_content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    content: '';
+    z-index: 99;
+}
+.popup-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    z-index: 99;
+    padding: 20px;
+    display: none;
+    width: 100%;
+    max-width: 400px;
+   /* box-shadow: 0px 2px 17px 0px #ccc;*/
+}
+.popupoverlay {
+    background: #9a9a9a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: .6;
+    z-index: 9;
+}
+button.close_button_ {
+    position: absolute;
+    top: 5px;
+    right: 0px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+h2.heading_deta {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+.popup-content p {
+    margin-bottom: 10px;
+}
+
+span.heading_deta {
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+input#nextremider_date_picker, #reminder_name_deta, input#start_date_picker{
+    height: 35px;
+    padding: 12px 15px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    width: 100%;
+    max-width: 180px;
+}
+input#nextremider_date_picker {
+    pointer-events: none;
+}
+select#duration_deta {
+    height: 35px;
+    padding: 5px 17px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    width: 100%;
+    max-width: 180px;
+}
+
+span#reminder_deta_changer {
+    font-weight: 600;
+}
+button.manager_submit_button {
+    background: #237301;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    cursor: pointer;
+    text-transform: capitalize;
+    font-weight: 600;
+    margin-top: 0px;
+}
+.manage_dete_config {
+    display: inline-flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.manage_dete_config p {
+    margin-bottom: 25px;
+    width: 100%;
+    padding-right: 15px;
+}
+.manage_dete_config span.heading_deta {
+    margin-bottom: 0px;
+    display: inline-block;
+}
+button.remove_reminder_button {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+button.remove_reminder_button {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    background: #cb1b1b;
+    color: #fff;
+    font-weight: 700;
+}
+a.sign_in_button:hover {
+    color: #fff;
+}
+a.sign_in_button {
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+    color: #fff;
+    border-radius: 6px;
+}
+.loader {
+    border: 5px solid #ccc;
+    border-top: 5px solid #227200;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    animation: spin 1s linear infinite;
+  display:block;
+    color: transparent;
+  margin:0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+button.add_more_refil_reminder_submission {
+    border: honeydew;
+    display: block;
+    padding: 11px 15px;
+    cursor: pointer;
+    background: #237301;
+    color: #fff;
+    border-radius: 6px;
+    margin: 20px auto;
+    max-width: 300px;
+    width: 100%;
+    font-weight: 600;
+}
+.custom_container.custom_acordian_ {
+    display: none;
+}
+.add_new_reminder {
+    margin-top: 50px;
+}
+.minimum_reminder_manager {
+    display: none;
+    width: 100%;
+    font-weight: 600;
+    text-align: center;
+    max-width: 590px;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #da3430;
+}
+a.sign_in_button:hover {
+    color: #fff;
+}
+button.subscribebut.subscribe {
+    max-width: 150px;
+    width: 100%;
+    position: relative;
+    float: left;
+    border: navajowhite;
+    background: #237301;
+    color: #fff;
+    padding: 8px;
+    font-weight: 600;
+    margin-right: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+button.subscribebut.unsub {
+    max-width: 150px;
+    width: 100%;
+    position: relative;
+    float: left;
+    border: none;
+    background: #cc2232f0;
+    color: #fff;
+    padding: 8px;
+    font-weight: 600;
+    margin-right: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+a.sign_in_button:hover {
+    color: #fff;
+}
+a.sign_in_button {
+    color: #fff !important;
+    text-decoration: none;
+    text-align: center;
+    max-width: 450px;
+    font-size: 14px;
+}
+a.sign_in_button:hover {
+    color: #fff !important;
+}
+a.reminder_vewer {
+    font-weight: 500;
+    margin-bottom: 30px;
+    display: inline-block;
+    color: #237301;
+    font-size: 16px;
+}
+.custom_container.custom_acordian_ .globo-form-control.layout-1-column[data-default-value="Yes, sign me up!"] {
+  /*  display: none; */
+}
+a.manage_reminders_but {
+    color: #cc373b !important;
+    font-weight: 800;
+}
+a.manage_reminders_but:hover {
+    color: #cc373b;
+}
+.total_success.content {
+    margin-top: 40px;
+    display: none;
+}
+.total_success.content h4 {
+    margin-bottom: 0;
+    font-size: 22px;
+}
+a.manage_but {
+    color: #62a403 !important;
+    font-weight: 700;
+}
+a.manage_but:hover {
+    color: #62a403 !important;
+}
+input#sign_me_up , input#no_sign_me_up{
+    margin: 0 5px 0px 0px;
+}
+label.radio-label.globo-option {
+    font-size: 14px;
+    cursor: pointer;
+}
+a.main_manage_button {
+    text-decoration: none;
+    color: red;
+    text-align: center;
+    margin: 0 auto;
+    padding: 2px 16px;
+    background: #dc0d0d;
+    color: #ffff;
+    font-size: 14px;
+    border-radius: 4px;
+    margin: 0 auto;
+    margin-top: 20px;
+    display: table;
+    width: auto;
+}
+.home_page form.form_submission_reminder ul.flex-wrap {
+    padding: 0;
+}
+.home_page form.form_submission_reminder .globo-form-control.layout-1-column {
+    margin-bottom: 15px;
+}
+.home_page .form_submission_reminder input.flat-input {
+    height: 35px;
+    padding: 8px 12px;
+}
+.home_page button.action.submit.flat-button.reminder_submission {
+    padding: 10px 10px !important;
+}
+.home_page select#reminder_duration {
+    display: inline-block;
+    width: 100%;
+    padding: 8px 15px;
+}
+.refil_form.home_page .total_success.content {
+    margin-top: 20px;
+}
+
+.refil_form.home_page .total_success.content h4 {
+    font-size: 20px;
+    color: #fff;
+}
+.refil_form a.manage_but {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.refil_form.home_page span.label-content {
+    font-size: 14px;
+    margin-bottom: 4px;
+    font-weight: var(--gfb-font-weight, 400);
+    line-height: 20px;
+    text-transform: initial;
+    letter-spacing: initial;
+}
+
+.home_page.minimum_reminder_manager {
+    font-size: 18px;
+    text-align: left;
+    color: #fff0f0;
+}
+.home_page form.form_submission_reminder {
+    margin-top: 20px;
+}
+.home_page.content.success_message h4 {
+    color: #fff !important;
+    font-size: 18px;
+}
+.home_page.content.success_message a.manage_reminders_but {
+    color: #fff !important;
+    font-weight: 800;
+}
+.link_main .nav_produce-saver .header__submenu {
+    margin-left: 4px;
+}
+
+/*<!---------- Header CSS Start ---------->*/
+
+.parent-header-nav_Products .header__submenu .nav_classic, .parent-header-nav_Products .header__submenu .nav_carbon {
+    padding-left: 12px;
+}
+
+/*<!---------- Header CSS End ---------->*/
