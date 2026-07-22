@@ -32,14 +32,50 @@
       ],
       "settings": {
         "eyebrow": "Produce saver for refrigerators and countertops",
-        "heading": "Stop losing produce to your fridge.",
-        "text": "<p>Bluapple absorbs ethylene gas, the natural ripening signal that makes fruits and vegetables spoil faster, so more of what you buy stays crisp, fresh, and ready to eat.</p>",
+        "heading": "Stop tossing the produce you just bought.",
+        "text": "<p>Bluapple helps absorb ethylene gas, the natural ripening signal that makes fruits and vegetables spoil faster, so your fridge can become a freshness system instead of a countdown clock.</p>",
         "primary_label": "Shop produce savers",
         "primary_link": "shopify://collections/bluapple-products",
         "secondary_label": "See how it works",
         "secondary_link": "shopify://pages/how-it-works-1",
         "image": "shopify://shop_images/Slider.jpg",
         "callout": "Use it in fridge drawers, containers, or countertop produce bowls."
+      }
+    },
+    "freshness_system": {
+      "type": "bluapple-freshness-system",
+      "blocks": {
+        "gas": {
+          "type": "step",
+          "settings": {
+            "heading": "Gas builds up",
+            "text": "Produce naturally releases ethylene as it ripens."
+          }
+        },
+        "waste": {
+          "type": "step",
+          "settings": {
+            "heading": "Spoilage speeds up",
+            "text": "Closed drawers and containers can trap ripening signals."
+          }
+        },
+        "absorb": {
+          "type": "step",
+          "settings": {
+            "heading": "Bluapple absorbs it",
+            "text": "Place Bluapple where produce is stored to help food stay fresh longer."
+          }
+        }
+      },
+      "block_order": [
+        "gas",
+        "waste",
+        "absorb"
+      ],
+      "settings": {
+        "eyebrow": "The fridge problem",
+        "heading": "Your produce is ripening even after you bring it home.",
+        "text": "<p>The new homepage makes the value clearer and more visual: less trapped ethylene gas, less spoiled produce, and more time to eat the food customers already paid for.</p>"
       }
     },
     "product_router": {
@@ -98,8 +134,8 @@
       ],
       "settings": {
         "eyebrow": "Shop by freshness need",
-        "heading": "Make the first purchase obvious.",
-        "text": "<p>Shoppers should understand which product solves their exact produce problem without digging through the menu.</p>"
+        "heading": "Build your anti-waste produce system.",
+        "text": "<p>Start with the product that matches your storage problem, then add refills, humidity control, or bundles when you are ready.</p>"
       }
     },
     "best_sellers": {
@@ -350,6 +386,7 @@
   },
   "order": [
     "bluapple_hero",
+    "freshness_system",
     "product_router",
     "best_sellers",
     "value_stack",

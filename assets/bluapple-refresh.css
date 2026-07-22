@@ -2,6 +2,10 @@
   --ba-blue: #1f5fa8;
   --ba-blue-dark: #173a69;
   --ba-green: #5a9f12;
+  --ba-green-dark: #146a2f;
+  --ba-leaf: #78bb18;
+  --ba-red: #e24a35;
+  --ba-yellow: #f3c74e;
   --ba-ink: #17202a;
   --ba-muted: #5f6f7f;
   --ba-cream: #f8f5ec;
@@ -30,7 +34,7 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  border: 1px solid rgba(31, 95, 168, 0.2);
+  border: 1px solid rgba(31, 95, 168, 0.22);
   border-radius: 999px;
   padding: 7px 12px;
   background: #fff;
@@ -60,6 +64,7 @@
   font-weight: 800;
   text-decoration: none;
   line-height: 1.1;
+  box-shadow: 0 12px 24px rgba(23, 58, 105, 0.18);
 }
 
 .bluapple-button:hover {
@@ -78,18 +83,44 @@
 }
 
 .bluapple-home-hero {
+  position: relative;
   overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(116deg, #fbf7e9 0 54%, var(--ba-green-dark) 54% 100%);
+}
+
+.bluapple-home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background:
-    linear-gradient(90deg, rgba(248, 245, 236, 0.98) 0%, rgba(248, 245, 236, 0.92) 48%, rgba(234, 244, 255, 0.68) 100%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.68) 0 1px, transparent 1px 100%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.42) 0 1px, transparent 1px 100%);
+  background-size: 64px 64px;
+  opacity: 0.24;
+}
+
+.bluapple-home-hero__brand-field {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 46vw;
+  z-index: -1;
+  background:
+    linear-gradient(155deg, rgba(120, 187, 24, 0.78), rgba(20, 106, 47, 0.94)),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 18px);
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .bluapple-home-hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 0.88fr) minmax(360px, 1.12fr);
+  gap: 46px;
   align-items: center;
-  min-height: clamp(580px, 76vh, 760px);
-  padding: 54px 0;
+  min-height: clamp(640px, 82vh, 820px);
+  padding: 62px 0;
 }
 
 .bluapple-home-hero__content {
@@ -99,17 +130,17 @@
 }
 
 .bluapple-home-hero__heading {
-  max-width: 650px;
+  max-width: 720px;
   color: var(--ba-blue-dark);
-  font-size: clamp(4.2rem, 6.2vw, 7.6rem);
-  line-height: 0.94;
+  font-size: clamp(4.8rem, 7.1vw, 9.2rem);
+  line-height: 0.88;
   font-weight: 900;
 }
 
 .bluapple-home-hero__text {
-  max-width: 560px;
+  max-width: 610px;
   color: #34495e;
-  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  font-size: clamp(1.8rem, 2vw, 2.35rem);
   line-height: 1.45;
 }
 
@@ -121,11 +152,12 @@
 }
 
 .bluapple-home-hero__stat {
-  min-height: 94px;
-  border: 1px solid rgba(31, 95, 168, 0.14);
+  min-height: 104px;
+  border: 1px solid rgba(31, 95, 168, 0.18);
   border-radius: 8px;
-  padding: 14px;
-  background: rgba(255, 255, 255, 0.74);
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 30px rgba(23, 58, 105, 0.08);
 }
 
 .bluapple-home-hero__stat strong {
@@ -145,24 +177,62 @@
 
 .bluapple-home-hero__media {
   position: relative;
-  min-height: 460px;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.bluapple-home-hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 44px 0 46px 58px;
+  z-index: -1;
+  border: 2px solid rgba(255, 255, 255, 0.54);
+  border-radius: 8px;
+  transform: rotate(-4deg);
+}
+
+.bluapple-home-hero__burst {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  min-height: 126px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  padding: 18px;
+  background: var(--ba-yellow);
+  color: var(--ba-blue-dark);
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 18px 34px rgba(23, 58, 105, 0.18);
 }
 
 .bluapple-home-hero__image {
-  width: 100%;
-  height: min(68vh, 640px);
-  min-height: 460px;
+  width: min(100%, 680px);
+  height: min(70vh, 670px);
+  min-height: 500px;
   object-fit: contain;
-  background: #f7fafc;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.68);
   border-radius: 8px;
   display: block;
+  box-shadow: 0 26px 60px rgba(12, 54, 28, 0.28);
 }
 
 .bluapple-home-hero__callout {
   position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 22px;
+  left: 0;
+  right: auto;
+  bottom: 38px;
+  width: min(100% - 38px, 480px);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 12px;
@@ -193,6 +263,112 @@
 .bluapple-value-stack {
   padding: 76px 0;
   background: #fff;
+}
+
+.bluapple-freshness-system {
+  position: relative;
+  overflow: hidden;
+  padding: 82px 0;
+  background:
+    linear-gradient(120deg, var(--ba-blue-dark) 0 58%, #0d5f2d 58% 100%);
+  color: #fff;
+}
+
+.bluapple-freshness-system::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 42px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 45%);
+  opacity: 0.52;
+}
+
+.bluapple-freshness-system__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(380px, 1.14fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.bluapple-freshness-system .bluapple-eyebrow {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.bluapple-freshness-system__intro {
+  display: grid;
+  gap: 16px;
+}
+
+.bluapple-freshness-system__intro h2 {
+  max-width: 680px;
+  color: #fff;
+  font-size: clamp(3.8rem, 5.4vw, 7.2rem);
+  line-height: 0.92;
+  font-weight: 900;
+}
+
+.bluapple-freshness-system__text {
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.75rem;
+  line-height: 1.5;
+}
+
+.bluapple-freshness-system__flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bluapple-freshness-system__step {
+  position: relative;
+  min-height: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+}
+
+.bluapple-freshness-system__step:nth-child(2) {
+  transform: translateY(26px);
+}
+
+.bluapple-freshness-system__step:nth-child(3) {
+  background: #fff;
+  color: var(--ba-blue-dark);
+}
+
+.bluapple-freshness-system__number {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 26px;
+  border-radius: 50%;
+  background: var(--ba-yellow);
+  color: var(--ba-blue-dark);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.bluapple-freshness-system__step h3 {
+  color: inherit;
+  font-size: 2.45rem;
+  line-height: 1.04;
+  font-weight: 900;
+}
+
+.bluapple-freshness-system__step p {
+  margin-top: 12px;
+  color: currentColor;
+  font-size: 1.48rem;
+  line-height: 1.45;
+  opacity: 0.82;
 }
 
 .bluapple-section-header {
@@ -281,21 +457,35 @@
 }
 
 .bluapple-product-router {
-  padding: 76px 0;
-  background: var(--ba-cream);
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0;
+  background:
+    linear-gradient(180deg, #fbf7e9 0%, #fff 100%);
+}
+
+.bluapple-product-router::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16px;
+  background: linear-gradient(90deg, var(--ba-green), var(--ba-blue), var(--ba-red), var(--ba-yellow));
 }
 
 .bluapple-product-router__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
 }
 
 .bluapple-product-card {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100%;
-  border: 1px solid rgba(23, 58, 105, 0.12);
+  border: 1px solid rgba(23, 58, 105, 0.14);
   border-radius: 8px;
   overflow: hidden;
   background: #fff;
@@ -303,15 +493,40 @@
   text-decoration: none;
 }
 
+.bluapple-product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 5px solid var(--ba-blue);
+}
+
+.bluapple-product-card:nth-child(2)::before {
+  border-top-color: var(--ba-green);
+}
+
+.bluapple-product-card:nth-child(3)::before {
+  border-top-color: var(--ba-yellow);
+}
+
+.bluapple-product-card:nth-child(4)::before {
+  border-top-color: var(--ba-red);
+}
+
 .bluapple-product-card:hover {
   color: var(--ba-ink);
   border-color: rgba(31, 95, 168, 0.32);
-  transform: translateY(-2px);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(23, 58, 105, 0.12);
 }
 
 .bluapple-product-card__image {
   aspect-ratio: 1 / 0.78;
-  background: var(--ba-sky);
+  background:
+    linear-gradient(145deg, #eef7ff 0%, #fff 62%, #f8f5ec 100%);
+  position: relative;
+  z-index: 1;
 }
 
 .bluapple-product-card__image img {
@@ -319,9 +534,12 @@
   height: 100%;
   object-fit: contain;
   display: block;
+  padding: 16px;
 }
 
 .bluapple-product-card__body {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 10px;
   align-content: start;
@@ -688,6 +906,7 @@
 @media screen and (max-width: 989px) {
   .bluapple-home-hero__inner,
   .bluapple-value-stack__grid,
+  .bluapple-freshness-system__layout,
   .bluapple-marketplace-landing__hero {
     grid-template-columns: 1fr;
   }
@@ -702,6 +921,7 @@
   }
 
   .bluapple-home-hero__image {
+    width: 100%;
     height: auto;
     min-height: 0;
     aspect-ratio: 1 / 0.72;
@@ -716,6 +936,29 @@
   .bluapple-marketplace-landing__support {
     grid-template-columns: 1fr;
   }
+
+  .bluapple-home-hero {
+    background: linear-gradient(180deg, #fbf7e9 0 62%, var(--ba-green-dark) 62% 100%);
+  }
+
+  .bluapple-home-hero__brand-field {
+    display: none;
+  }
+
+  .bluapple-home-hero__callout {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .bluapple-freshness-system__flow {
+    grid-template-columns: 1fr;
+  }
+
+  .bluapple-freshness-system__step,
+  .bluapple-freshness-system__step:nth-child(2) {
+    min-height: 0;
+    transform: none;
+  }
 }
 
 @media screen and (max-width: 749px) {
@@ -725,6 +968,7 @@
 
   .bluapple-home-hero__proof,
   .bluapple-product-router__grid,
+  .bluapple-freshness-system__flow,
   .bluapple-science-steps__grid,
   .bluapple-proof-band__grid,
   .bluapple-trust-strip__grid,
@@ -733,6 +977,7 @@
   }
 
   .bluapple-home-hero__heading,
+  .bluapple-freshness-system__intro h2,
   .bluapple-marketplace-landing__copy h1 {
     font-size: clamp(3.7rem, 13vw, 5.2rem);
   }
@@ -744,6 +989,7 @@
 
   .bluapple-value-stack,
   .bluapple-product-router,
+  .bluapple-freshness-system,
   .bluapple-science-steps,
   .bluapple-proof-band,
   .bluapple-marketplace-landing__purchase-band {
